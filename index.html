@@ -8,9 +8,13 @@
 
 <title>Carlos & Liz | Nuestros 3 años juntos</title>
 
-<style>
+<!-- PRECARGA DE FOTOGRAFIAS PRIORITARIAS -->
 
-/* PALETA GENERAL */
+<link rel="preload" as="image" href="portada.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="contador.jpg">
+<link rel="preload" as="image" href="final.jpg" fetchpriority="low">
+
+<style>
 
 :root{
 --champagne:#f5e6ce;
@@ -32,7 +36,7 @@ box-sizing:border-box;
 }
 
 html{
-scroll-behavior:smooth;
+scroll-behavior:auto;
 }
 
 body{
@@ -48,7 +52,7 @@ overflow-x:hidden;
 display:none!important;
 }
 
-/* FONDO CHAMPAGNE ANIMADO */
+/* FONDO CHAMPAGNE OPTIMIZADO */
 
 #silkBackground{
 position:fixed;
@@ -61,23 +65,10 @@ background:linear-gradient(
 #fffdf7,
 #f5e6ce,
 #fff7e8,
-#e9d2aa,
-#fffdf7
+#e9d2aa
 );
-background-size:300% 300%;
-animation:champagneFlow 20s ease infinite;
+contain:strict;
 }
-
-@keyframes champagneFlow{
-0%,100%{
-background-position:0% 50%;
-}
-50%{
-background-position:100% 50%;
-}
-}
-
-/* ONDAS DE SEDA */
 
 .silk{
 position:absolute;
@@ -85,7 +76,7 @@ width:160%;
 height:70%;
 left:-30%;
 border-radius:50%;
-filter:blur(12px);
+will-change:transform;
 }
 
 .silk.one{
@@ -98,7 +89,6 @@ transparent,
 #ffffffcc,
 transparent
 );
-transform:rotate(-20deg);
 animation:silkOne 18s ease-in-out infinite alternate;
 }
 
@@ -112,7 +102,6 @@ transparent,
 #edcf9c88,
 transparent
 );
-transform:rotate(25deg);
 animation:silkTwo 23s ease-in-out infinite alternate;
 }
 
@@ -126,38 +115,35 @@ transparent,
 #ffffffbb,
 transparent
 );
-transform:rotate(-35deg);
 animation:silkThree 26s ease-in-out infinite alternate;
 }
 
 @keyframes silkOne{
 from{
-transform:translate(-5%,-5%) rotate(-20deg);
+transform:translate3d(-5%,-5%,0) rotate(-20deg);
 }
 to{
-transform:translate(8%,18%) rotate(-10deg);
+transform:translate3d(8%,18%,0) rotate(-10deg);
 }
 }
 
 @keyframes silkTwo{
 from{
-transform:translate(0,0) rotate(25deg);
+transform:translate3d(0,0,0) rotate(25deg);
 }
 to{
-transform:translate(-10%,-15%) rotate(12deg);
+transform:translate3d(-10%,-15%,0) rotate(12deg);
 }
 }
 
 @keyframes silkThree{
 from{
-transform:translate(-5%,0) rotate(-35deg);
+transform:translate3d(-5%,0,0) rotate(-35deg);
 }
 to{
-transform:translate(10%,12%) rotate(-20deg);
+transform:translate3d(10%,12%,0) rotate(-20deg);
 }
 }
-
-/* LINEAS DORADAS ELEGANTES */
 
 .goldLine{
 position:absolute;
@@ -171,25 +157,18 @@ border-radius:50%;
 .goldLine.first{
 top:-15%;
 transform:rotate(-25deg);
-animation:goldMovement 20s ease-in-out infinite alternate;
 }
 
 .goldLine.second{
 bottom:-15%;
 transform:rotate(20deg);
-animation:goldMovement 25s ease-in-out infinite alternate-reverse;
 }
 
-@keyframes goldMovement{
-from{
-transform:translateY(-25px) rotate(-15deg);
-}
-to{
-transform:translateY(40px) rotate(15deg);
-}
-}
+/* PAUSAR FONDO CUANDO NO ES NECESARIO */
 
-/* CONTENIDO PRINCIPAL */
+body.pauseBackground .silk{
+animation-play-state:paused;
+}
 
 header,main{
 position:relative;
@@ -244,7 +223,7 @@ color:#b88a35;
 margin:18px auto;
 }
 
-/* BOTONES DORADOS */
+/* BOTONES */
 
 .btn{
 border:1px solid #a9782d;
@@ -255,34 +234,21 @@ background:linear-gradient(
 #b98735,
 #f3d58d,
 #d2a64f,
-#fff0bd,
-#b98735
+#fff0bd
 );
-background-size:300% 300%;
 color:#493018;
 font-weight:bold;
 margin:20px 5px;
 box-shadow:0 6px 18px #79521f30;
-transition:transform .25s,box-shadow .25s;
-animation:goldButton 9s ease infinite;
-}
-
-@keyframes goldButton{
-0%,100%{
-background-position:0% 50%;
-}
-50%{
-background-position:100% 50%;
-}
+transition:transform .2s;
 }
 
 .btn:hover{
-transform:translateY(-3px);
-box-shadow:0 9px 24px #79521f55;
+transform:translateY(-2px);
 }
 
 .btn:active{
-transform:scale(.96);
+transform:scale(.97);
 }
 
 .back{
@@ -297,6 +263,8 @@ margin:10px;
 /* PORTADA */
 
 .cover{
+position:relative;
+isolation:isolate;
 min-height:100vh;
 min-height:100dvh;
 display:flex;
@@ -304,14 +272,32 @@ flex-direction:column;
 align-items:center;
 justify-content:center;
 padding:35px 24px;
-background:
-linear-gradient(
+background:#493324;
+color:#fffdf7;
+overflow:hidden;
+}
+
+.coverImage,
+.finalImage{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center;
+z-index:-2;
+}
+
+.cover:before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(
 145deg,
 #2e1b1744,
 #342015b8
-),
-url('portada.jpg') center/cover;
-color:#fffdf7;
+);
+z-index:-1;
 }
 
 .cover h1{
@@ -342,7 +328,6 @@ text-shadow:0 2px 10px #000;
 font-size:65px;
 color:#f4d38a;
 animation:pulse 2.5s infinite;
-text-shadow:0 0 20px #ffdc9888;
 }
 
 @keyframes pulse{
@@ -351,16 +336,15 @@ transform:scale(1.12);
 }
 }
 
-/* CONTADOR PERMANENTE */
+/* CONTADOR */
 
 #clock{
 position:sticky;
 top:0;
 z-index:100;
-background:#fffaf0ee;
-backdrop-filter:blur(12px);
+background:#fffaf0f5;
 padding:10px 7px;
-box-shadow:0 4px 20px #8c61251f;
+box-shadow:0 4px 15px #8c61251f;
 border-bottom:2px solid #d8b66b;
 }
 
@@ -410,6 +394,7 @@ background:linear-gradient(145deg,#ff624c,#cf263a);
 display:block;
 font-size:clamp(18px,5vw,28px);
 font-weight:bold;
+font-variant-numeric:tabular-nums;
 }
 
 .unit small{
@@ -417,24 +402,27 @@ font-size:9px;
 font-weight:bold;
 }
 
-/* CAPITULOS */
+/* TRANSICIONES RAPIDAS */
 
 section{
 max-width:950px;
 margin:auto;
 padding:35px 20px 60px;
 min-height:75vh;
-animation:appear .7s;
+}
+
+section.entering{
+animation:appear .25s ease-out;
 }
 
 @keyframes appear{
 from{
-opacity:0;
-transform:translateY(15px);
+opacity:.65;
+transform:translate3d(0,5px,0);
 }
 to{
 opacity:1;
-transform:none;
+transform:translate3d(0,0,0);
 }
 }
 
@@ -443,14 +431,14 @@ max-width:680px;
 margin:18px auto;
 }
 
-/* MARCOS DE FOTOGRAFIAS */
+/* FOTOGRAFIAS ESTABLES */
 
 .photoFrame{
 width:min(100%,460px);
 margin:30px auto;
 padding:12px;
 background:linear-gradient(145deg,#f02b88,#8e32d4);
-border:2px solid #ffffff;
+border:2px solid white;
 border-radius:15px;
 color:white;
 box-shadow:0 12px 30px #5c38252b;
@@ -459,10 +447,13 @@ box-shadow:0 12px 30px #5c38252b;
 .photoFrame img{
 display:block;
 width:100%;
+height:auto;
+aspect-ratio:4/5;
 max-height:480px;
 object-fit:contain;
 border-radius:8px;
 border:3px solid #ffffffcc;
+background:#ffffff18;
 }
 
 .photoFrame p{
@@ -485,7 +476,7 @@ background:linear-gradient(145deg,#1769e8,#6031b7);
 background:linear-gradient(145deg,#00aeb8,#007c66);
 }
 
-/* DIEZ CORAZONES INTERACTIVOS */
+/* DIEZ RAZONES */
 
 .grid{
 display:grid;
@@ -502,14 +493,13 @@ padding:24px 8px;
 color:white;
 font-weight:bold;
 box-shadow:0 6px 18px #0002;
-transition:transform .25s;
+transition:transform .2s;
 }
 
 .reason span{
 display:block;
 font-size:48px;
 margin-bottom:10px;
-text-shadow:0 0 12px #ffffff66;
 }
 
 .reason:nth-child(5n+1){
@@ -533,7 +523,7 @@ background:linear-gradient(145deg,#f28a22,#d44b18);
 }
 
 .reason:hover{
-transform:translateY(-5px);
+transform:translateY(-3px);
 }
 
 .reason.done span{
@@ -564,10 +554,10 @@ background:linear-gradient(
 #00aeb8,
 #dca63b
 );
-transition:width .4s;
+transition:width .25s;
 }
 
-/* VENTANA DE DEDICATORIAS */
+/* VENTANA DE FOTOGRAFIAS */
 
 dialog{
 border:2px solid #c59b50;
@@ -586,15 +576,16 @@ box-shadow:0 15px 50px #0005;
 
 dialog::backdrop{
 background:#2c1c16aa;
-backdrop-filter:blur(5px);
 }
 
 dialog img{
+display:block;
 width:100%;
-max-height:48vh;
+height:clamp(180px,40vh,360px);
 object-fit:contain;
 border-radius:10px;
 border:4px solid #d4ad62;
+background:#f5e6ce;
 }
 
 dialog h2{
@@ -612,7 +603,7 @@ width:36px;
 height:36px;
 }
 
-/* VIDEOS DIVERTIDOS */
+/* VIDEOS */
 
 .videos{
 display:grid;
@@ -630,51 +621,27 @@ border:3px solid #ffffffbb;
 }
 
 .videoCard:nth-child(1){
-background:linear-gradient(
-145deg,
-#00a8e8,
-#1254bb
-);
+background:linear-gradient(145deg,#00a8e8,#1254bb);
 }
 
 .videoCard:nth-child(2){
-background:linear-gradient(
-145deg,
-#ed167d,
-#a90053
-);
+background:linear-gradient(145deg,#ed167d,#a90053);
 }
 
 .videoCard:nth-child(3){
-background:linear-gradient(
-145deg,
-#a348e8,
-#6522a9
-);
+background:linear-gradient(145deg,#a348e8,#6522a9);
 }
 
 .videoCard:nth-child(4){
-background:linear-gradient(
-145deg,
-#f68a27,
-#d34a18
-);
+background:linear-gradient(145deg,#f68a27,#d34a18);
 }
 
 .videoCard:nth-child(5){
-background:linear-gradient(
-145deg,
-#00bda7,
-#007e6c
-);
+background:linear-gradient(145deg,#00bda7,#007e6c);
 }
 
 .videoCard:nth-child(6){
-background:linear-gradient(
-145deg,
-#ff465e,
-#b71d46
-);
+background:linear-gradient(145deg,#ff465e,#b71d46);
 }
 
 .videoCard p{
@@ -687,13 +654,14 @@ margin:18px 8px 8px;
 .videoEmoji{
 font-size:38px;
 margin:0 0 12px;
-animation:pulse 3s infinite;
 }
 
 video{
 display:block;
 width:100%;
+aspect-ratio:4/5;
 max-height:450px;
+object-fit:contain;
 background:#241c18;
 border-radius:12px;
 border:3px solid #ffffffbb;
@@ -772,11 +740,14 @@ margin-top:22px;
 .memory img{
 display:block;
 width:100%;
+height:auto;
+aspect-ratio:4/5;
 max-height:460px;
 object-fit:contain;
 border-radius:8px;
 margin:0 auto 12px;
 border:3px solid #ffffffbb;
+background:#ffffff18;
 }
 
 .memory figcaption{
@@ -817,29 +788,12 @@ border:2px solid #ffffffaa;
 box-shadow:0 5px 14px #0002;
 }
 
-.dream:nth-child(1){
-background:#d91c73;
-}
-
-.dream:nth-child(2){
-background:#8537ca;
-}
-
-.dream:nth-child(3){
-background:#1769d6;
-}
-
-.dream:nth-child(4){
-background:#d78d25;
-}
-
-.dream:nth-child(5){
-background:#008d78;
-}
-
-.dream:nth-child(6){
-background:#df494e;
-}
+.dream:nth-child(1){background:#d91c73;}
+.dream:nth-child(2){background:#8537ca;}
+.dream:nth-child(3){background:#1769d6;}
+.dream:nth-child(4){background:#d78d25;}
+.dream:nth-child(5){background:#008d78;}
+.dream:nth-child(6){background:#df494e;}
 
 .dream input{
 width:21px;
@@ -848,7 +802,7 @@ accent-color:#9c1645;
 flex-shrink:0;
 }
 
-/* SOBRE ROMANTICO ROJO RUBI */
+/* SOBRE ROJO RUBI */
 
 .envelope{
 position:relative;
@@ -878,7 +832,7 @@ background:linear-gradient(
 );
 clip-path:polygon(0 0,50% 65%,100% 0);
 transform-origin:top;
-transition:transform .8s;
+transition:transform .5s;
 }
 
 .envelope.open:before{
@@ -908,7 +862,7 @@ width:min(100%,400px);
 margin:20px auto;
 }
 
-/* DESPEDIDA */
+/* DESPEDIDA OPTIMIZADA */
 
 #final{
 max-width:none;
@@ -916,6 +870,9 @@ padding:0;
 }
 
 .finalCover{
+position:relative;
+isolation:isolate;
+overflow:hidden;
 min-height:85vh;
 display:flex;
 flex-direction:column;
@@ -923,13 +880,19 @@ align-items:center;
 justify-content:flex-end;
 padding:45px 22px;
 color:#fffdf7;
-background:
-linear-gradient(
+background:#493324;
+}
+
+.finalCover:before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(
 160deg,
 #4c2c1733,
 #2c1915e8
-),
-url('final.jpg') center/cover;
+);
+z-index:-1;
 }
 
 .finalCover h1{
@@ -955,12 +918,12 @@ max-width:600px;
 
 .finalCover .typed{
 text-shadow:0 2px 8px #000;
+min-height:220px;
 }
 
 .infinity{
 font-size:75px;
 color:#f2ce7b;
-animation:pulse 3s infinite;
 }
 
 .finalCover .back{
@@ -969,25 +932,48 @@ color:white;
 border-color:#ffffff88;
 }
 
-/* LLUVIA DE CORAZONES SOLO EN MOMENTOS ESPECIALES */
+/* CORAZONES FINALES OPTIMIZADOS */
 
 .particle{
 position:fixed;
 bottom:-40px;
 pointer-events:none;
 z-index:500;
-animation:float 5s forwards;
-text-shadow:0 2px 8px #0002;
+animation:float 4s linear forwards;
+will-change:transform,opacity;
 }
 
 @keyframes float{
-to{
-transform:translateY(-115vh) rotate(40deg);
+0%{
+opacity:.9;
+transform:translate3d(0,0,0);
+}
+100%{
+transform:translate3d(0,-115vh,0) rotate(35deg);
 opacity:0;
 }
 }
 
-/* ADAPTACION A COMPUTADORAS */
+/* INDICADOR DE PREPARACION */
+
+#loadingNotice{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+z-index:1000;
+padding:12px 20px;
+border-radius:30px;
+background:#fffdf7;
+color:#795322;
+border:1px solid #d5ac55;
+box-shadow:0 5px 20px #0002;
+font-size:14px;
+width:max-content;
+max-width:90%;
+}
+
+/* COMPUTADORAS */
 
 @media(min-width:650px){
 
@@ -1001,13 +987,27 @@ grid-template-columns:repeat(2,1fr);
 
 }
 
+/* OPTIMIZACION PARA CELULARES */
+
+@media(max-width:649px){
+
+.silk.three{
+display:none;
+}
+
+.finalCover .typed{
+min-height:290px;
+}
+
+}
+
 /* ACCESIBILIDAD */
 
 @media(prefers-reduced-motion:reduce){
 
 *,*:before{
-animation-duration:.01ms!important;
-transition-duration:.01ms!important;
+animation:none!important;
+transition:none!important;
 scroll-behavior:auto!important;
 }
 
@@ -1016,25 +1016,28 @@ scroll-behavior:auto!important;
 </style>
 </head>
 
-<body>
+<body class="pauseBackground">
 
-<!-- FONDO ANIMADO CHAMPAGNE -->
+<!-- FONDO CHAMPAGNE -->
 
 <div id="silkBackground" aria-hidden="true">
 
 <div class="silk one"></div>
-
 <div class="silk two"></div>
-
 <div class="silk three"></div>
 
 <div class="goldLine first"></div>
-
 <div class="goldLine second"></div>
 
 </div>
 
-<!-- ARCHIVOS DE AUDIO -->
+<div id="loadingNotice" role="status" hidden>
+
+Preparando nuestro siguiente recuerdo... ♡
+
+</div>
+
+<!-- AUDIO -->
 
 <audio id="music"
 loop
@@ -1048,9 +1051,17 @@ preload="none"
 src="Efecto de Sonido de ESCRIBIENDO EN TECLADO.mp3">
 </audio>
 
-<!-- INTRODUCCION -->
+<!-- PORTADA -->
 
 <header id="intro" class="cover">
+
+<img
+class="coverImage"
+src="portada.jpg"
+fetchpriority="high"
+loading="eager"
+decoding="async"
+alt="">
 
 <div class="heart">♡</div>
 
@@ -1068,14 +1079,9 @@ Toca aquí, tengo algo para ti ♡
 
 </button>
 
-<div id="introText"
-class="typed"
-hidden>
-</div>
+<div id="introText" class="typed" hidden></div>
 
-<button id="enter"
-class="btn"
-hidden>
+<button id="enter" class="btn" hidden>
 
 Descubre nuestra historia ♡
 
@@ -1083,7 +1089,7 @@ Descubre nuestra historia ♡
 
 </header>
 
-<!-- CONTADOR PERMANENTE -->
+<!-- CONTADOR -->
 
 <div id="clock" hidden>
 
@@ -1115,7 +1121,9 @@ Nuestro tiempo juntos ♡
 
 <div class="photoFrame gold">
 
-<img src="contador.jpg"
+<img
+data-src="contador.jpg"
+decoding="async"
 alt="Nuestro tiempo juntos">
 
 <p>
@@ -1199,7 +1207,7 @@ Nuestra felicidad continúa ♡
 
 </section>
 
-<!-- CAPITULO 3: VIDEOS PERSONALIZADOS -->
+<!-- CAPITULO 3 -->
 
 <section id="fun" hidden>
 
@@ -1249,7 +1257,7 @@ Sigamos recordando ♡
 
 </section>
 
-<!-- CAPITULO 4: NUESTRA HISTORIA -->
+<!-- CAPITULO 4 -->
 
 <section id="history" hidden>
 
@@ -1272,8 +1280,9 @@ porque el corazón recuerda lo que vivimos.
 
 <div class="photoFrame mint">
 
-<img src="detalle01.jpeg"
-loading="lazy"
+<img
+data-src="detalle01.jpeg"
+decoding="async"
 alt="Un detalle de nuestra historia">
 
 <p>
@@ -1321,59 +1330,42 @@ y construyendo un futuro juntos.
 <div class="dreams">
 
 <label class="dream">
-
 <input type="checkbox">
-
 🌎 Conocer nuevos lugares.
-
 </label>
 
 <label class="dream">
-
 <input type="checkbox">
-
 ⭐ Cumplir nuestras metas y proyectos.
-
 </label>
 
 <label class="dream">
-
 <input type="checkbox">
-
 🙏 Seguir compartiendo nuestra fe y costumbres.
-
 </label>
 
 <label class="dream">
-
 <input type="checkbox">
-
 🎶 Más viajes y morenadas.
-
 </label>
 
 <label class="dream">
-
 <input type="checkbox">
-
 📸 Crear recuerdos inolvidables.
-
 </label>
 
 <label class="dream">
-
 <input type="checkbox">
-
 ❤️ Seguir caminando de la mano.
-
 </label>
 
 </div>
 
 <div class="photoFrame blue">
 
-<img src="detalle2.png"
-loading="lazy"
+<img
+data-src="detalle2.png"
+decoding="async"
 alt="Nuestros sueños">
 
 <p>
@@ -1444,7 +1436,9 @@ Toca el sobre para abrirlo, mi amor.
 
 <div class="photoFrame gold">
 
-<img src="para mensaje.jpg"
+<img
+data-src="para mensaje.jpg"
+decoding="async"
 alt="Para mi amor">
 
 <p>
@@ -1505,6 +1499,13 @@ Continuar sin escuchar
 
 <div class="finalCover">
 
+<img
+id="finalPhoto"
+class="finalImage"
+data-src="final.jpg"
+decoding="async"
+alt="">
+
 <p class="tag">
 
 07 / 07 · Todavía nos quedan páginas por escribir
@@ -1551,7 +1552,7 @@ Volver a vivir nuestra historia ♡
 
 </main>
 
-<!-- VENTANA DE LOS CORAZONES -->
+<!-- VENTANA DE LAS RAZONES -->
 
 <dialog id="modal">
 
@@ -1566,6 +1567,7 @@ onclick="document.getElementById('modal').close()">
 <p id="reasonNumber"></p>
 
 <img id="reasonPhoto"
+decoding="async"
 alt="Carlos y Liz">
 
 <h2 id="reasonTitle"></h2>
@@ -1597,282 +1599,266 @@ const music=$('music');
 const keyboard=$('keyboard');
 const voice=$('voice');
 
-let started=false;
-let current='';
-let typing=0;
-let finalTyping=0;
-
 const mobile=window.innerWidth<650;
+
+const reducedMotion=matchMedia(
+'(prefers-reduced-motion: reduce)'
+).matches;
+
+let started=false;
+let current='intro';
+let navigating=false;
+let finalTyping=0;
+let reasonOpening=false;
 
 music.volume=.65;
 keyboard.volume=.30;
 
-/* CONTROL DE AUDIO */
+/* ===================================== */
+/* SISTEMA DE PRECARGA DE FOTOGRAFIAS     */
+/* ===================================== */
 
-function play(a){
+const imageCache=new Map();
 
-return a.play().catch(e=>
+const preloadQueue=[];
 
-console.warn('No se pudo reproducir',a.src,e)
+let activeDownloads=0;
 
+const connection=navigator.connection;
+
+const slowConnection=
+connection?.saveData ||
+['slow-2g','2g','3g'].includes(
+connection?.effectiveType
 );
 
-}
+const MAX_DOWNLOADS=
+slowConnection?1:mobile?2:3;
 
-function resume(){
+function preloadImage(file,priority=false){
 
-if(
+if(!file){
 
-started &&
-voice.paused &&
-![...document.querySelectorAll('video')]
-.some(v=>!v.paused&&!v.ended)
-
-){
-
-play(music);
+return Promise.resolve(false);
 
 }
 
-}
+const key=new URL(file,document.baseURI).href;
 
-/* EFECTO DE ESCRITURA */
+if(imageCache.has(key)){
 
-function type(el,text,delay,done){
+const entry=imageCache.get(key);
 
-let i=0;
+if(priority&&!entry.started){
 
-el.textContent='';
+const index=preloadQueue.indexOf(entry);
 
-const reduced=matchMedia(
-'(prefers-reduced-motion: reduce)'
-).matches;
+if(index>=0){
 
-if(reduced){
+preloadQueue.splice(index,1);
 
-el.textContent=text;
-
-done?.();
-
-return 0;
+preloadQueue.unshift(entry);
 
 }
 
-const t=setInterval(()=>{
+}
 
-el.textContent=text.slice(0,++i);
-
-if(i>=text.length){
-
-clearInterval(t);
-
-done?.();
+return entry.promise;
 
 }
 
-},delay);
+let resolveImage;
 
-return t;
+const promise=new Promise(resolve=>{
 
-}
-
-/* INTRODUCCION */
-
-$('start').onclick=()=>{
-
-$('start').hidden=true;
-
-$('introText').hidden=false;
-
-play(keyboard);
-
-typing=type(
-
-$('introText'),
-
-`Hola, mi amor... ¿Cómo estás?
-
-¿Recuerdas aquel 9 de diciembre de 2023, en la fiesta de la Virgencita de Lampa?
-
-Ya son tres años de esta aventura juntos.
-
-¿Estás lista, mi Liz? ♡`,
-
-35,
-
-()=>{
-
-keyboard.pause();
-
-$('enter').hidden=false;
-
-}
-
-);
-
-};
-
-/* INGRESO */
-
-$('enter').onclick=()=>{
-
-started=true;
-
-keyboard.pause();
-
-play(music);
-
-$('intro').hidden=true;
-
-$('main').hidden=false;
-
-$('clock').hidden=false;
-
-go('time');
-
-};
-
-/* NAVEGACION */
-
-function go(id){
-
-document.querySelectorAll('video')
-.forEach(v=>v.pause());
-
-voice.pause();
-
-clearInterval(finalTyping);
-
-document.querySelectorAll('main section')
-.forEach(s=>s.hidden=s.id!==id);
-
-current=id;
-
-window.scrollTo({
-
-top:0,
-behavior:'instant'
+resolveImage=resolve;
 
 });
 
-resume();
+const entry={
 
-if(id==='final'){
+key,
+file,
+promise,
+resolve:resolveImage,
+started:false
 
-finalTyping=type(
+};
 
-$('finalText'),
+imageCache.set(key,entry);
 
-`Gracias por tu paciencia, tu cariño y por acompañarme en mis sueños.
+if(priority){
 
-Sé que tengo mucho por mejorar y quiero seguir aprendiendo contigo.
+preloadQueue.unshift(entry);
 
-Que Dios y nuestra Virgencita de Lampa bendigan nuestro amor y nos permitan compartir muchos años más.
+}else{
 
-Felices tres años, mi amor.`,
+preloadQueue.push(entry);
 
-28,
+}
 
-()=>hearts(65)
+processQueue();
 
-);
+return promise;
 
-hearts(45);
+}
+
+function processQueue(){
+
+while(
+
+activeDownloads<MAX_DOWNLOADS &&
+preloadQueue.length>0
+
+){
+
+const entry=preloadQueue.shift();
+
+entry.started=true;
+
+activeDownloads++;
+
+const img=new Image();
+
+img.decoding='async';
+
+img.onload=async()=>{
+
+try{
+
+if(img.decode){
+
+await img.decode();
+
+}
+
+}catch(error){
+
+console.warn('Decodificacion:',entry.file);
+
+}
+
+entry.resolve(true);
+
+activeDownloads--;
+
+processQueue();
+
+};
+
+img.onerror=()=>{
+
+imageCache.delete(entry.key);
+
+entry.resolve(false);
+
+activeDownloads--;
+
+processQueue();
+
+};
+
+img.src=entry.file;
 
 }
 
 }
 
-/* CONTADOR PERMANENTE */
+function preloadGroup(files){
 
-const labels=[
+files.forEach(file=>{
 
-'AÑOS',
-'MESES',
-'DÍAS',
-'HORAS',
-'MIN',
-'SEG'
+preloadImage(file);
 
-];
-
-$('units').innerHTML=labels.map((l,i)=>
-
-`<div class="unit">
-
-<b id="u${i}">00</b>
-
-<small>${l}</small>
-
-</div>`
-
-).join('');
-
-function tick(){
-
-const now=new Date();
-
-const p=Object.fromEntries(
-
-new Intl.DateTimeFormat('en-GB',{
-
-timeZone:'America/Lima',
-year:'numeric',
-month:'numeric'
-
-}).formatToParts(now)
-
-.map(x=>[x.type,x.value])
-
-);
-
-let m=Math.max(
-
-0,
-
-(+p.year-2023)*12+(+p.month-12)
-
-);
-
-const base=n=>Date.UTC(2023,11+n,9,5);
-
-if(base(m)>now&&m>0){
-
-m--;
+});
 
 }
 
-let d=Math.max(
+function timeout(ms){
 
-0,
+return new Promise(resolve=>{
 
-Math.floor((now-base(m))/1000)
+setTimeout(()=>resolve(false),ms);
 
-);
-
-[
-
-Math.floor(m/12),
-m%12,
-Math.floor(d/86400),
-Math.floor(d/3600)%24,
-Math.floor(d/60)%60,
-d%60
-
-].forEach((n,i)=>
-
-$('u'+i).textContent=
-String(n).padStart(2,'0')
-
-);
+});
 
 }
 
-tick();
+/* PREPARAR IMAGEN REAL ANTES DE MOSTRARLA */
 
-setInterval(tick,1000);
+async function prepareImage(img){
 
-/* DIEZ RAZONES POR LAS QUE TE AMO */
+if(!img){
+
+return false;
+
+}
+
+const file=img.dataset.src ||
+img.getAttribute('src');
+
+if(!file){
+
+return false;
+
+}
+
+const ready=await Promise.race([
+
+preloadImage(file,true),
+timeout(3500)
+
+]);
+
+if(img.getAttribute('src')!==file){
+
+img.src=file;
+
+}
+
+if(ready&&img.decode){
+
+try{
+
+await Promise.race([
+
+img.decode(),
+timeout(1200)
+
+]);
+
+}catch(error){
+
+console.warn('Imagen:',file);
+
+}
+
+}
+
+return ready;
+
+}
+
+/* CARGAR IMAGENES DE CADA CAPITULO */
+
+function activateImages(section){
+
+section.querySelectorAll('img[data-src]')
+.forEach(img=>{
+
+if(!img.getAttribute('src')){
+
+img.src=img.dataset.src;
+
+}
+
+});
+
+}
+
+/* ===================================== */
+/* DIEZ RAZONES                          */
+/* ===================================== */
 
 const reasons=[
 
@@ -1946,22 +1932,44 @@ const b=document.createElement('button');
 
 b.className='reason';
 
-b.innerHTML=
+b.innerHTML=`
 
-`<span>♡</span>
+<span>♡</span>
 
-RAZÓN ${String(i+1).padStart(2,'0')}`;
+RAZÓN ${String(i+1).padStart(2,'0')}
 
-b.onclick=()=>{
+`;
+
+b.onclick=async()=>{
+
+if(reasonOpening){
+
+return;
+
+}
+
+reasonOpening=true;
+
+const photo=$('reasonPhoto');
+
+photo.dataset.src=file;
 
 $('reasonNumber').textContent=
 `Razón ${i+1} de 10`;
 
-$('reasonPhoto').src=file;
-
 $('reasonTitle').textContent=title;
 
 $('reasonText').textContent=phrase;
+
+const notice=setTimeout(()=>{
+
+$('loadingNotice').hidden=false;
+
+},250);
+
+try{
+
+await prepareImage(photo);
 
 $('modal').showModal();
 
@@ -1969,7 +1977,7 @@ seen.add(i);
 
 b.classList.add('done');
 
-b.firstChild.textContent='♥';
+b.querySelector('span').textContent='♥';
 
 $('count').textContent=
 `${seen.size} de 10 corazones descubiertos`;
@@ -1979,6 +1987,22 @@ seen.size*10+'%';
 
 $('nextReasons').hidden=
 seen.size!==10;
+
+if(reasons[i+1]){
+
+preloadImage(reasons[i+1][1],true);
+
+}
+
+}finally{
+
+clearTimeout(notice);
+
+$('loadingNotice').hidden=true;
+
+reasonOpening=false;
+
+}
 
 };
 
@@ -1996,106 +2020,9 @@ $('modal').close();
 
 });
 
-/* VIDEOS CON FRASES PERSONALIZADAS */
-
-const videoInfo=[
-
-[
-'🐟😂',
-
-'Vine a la playa a pescar y terminé siendo el pescadito que Liz atrapó para toda la vida. 😂❤️'
-],
-
-[
-'🍾💃',
-
-'Ella conquistando mi corazón y yo conquistando la pista de baile con mi botellita en mano. 😏'
-],
-
-[
-'🐱💕',
-
-'Tanto presumir de hombre serio y terminé haciendo miau por amor. 😂❤️'
-],
-
-[
-'👟📞',
-
-'Nuestra comunicación de pareja es tan avanzada que ni siquiera necesitamos celulares. ¡Tecnología de punta! 🤣'
-],
-
-[
-'🎢😱',
-
-'Juramos estar juntos en las buenas y en las malas, pero nadie dijo nada de gritar como desesperados. 😂'
-],
-
-[
-'😈❤️',
-
-'Diosito, perdona nuestras travesuras, pero tampoco nos quites la creatividad. 😏❤️'
-]
-
-];
-
-for(let i=1;i<=6;i++){
-
-const card=document.createElement('div');
-
-card.className='videoCard';
-
-const emoji=document.createElement('div');
-
-emoji.className='videoEmoji';
-
-emoji.textContent=videoInfo[i-1][0];
-
-const v=document.createElement('video');
-
-v.src=`video ${i}.mp4`;
-
-v.controls=true;
-
-v.preload='none';
-
-v.playsInline=true;
-
-const p=document.createElement('p');
-
-p.textContent=videoInfo[i-1][1];
-
-card.append(emoji,v,p);
-
-$('videos').append(card);
-
-v.onplay=()=>{
-
-music.pause();
-
-voice.pause();
-
-document.querySelectorAll('video')
-.forEach(other=>{
-
-if(other!==v){
-
-other.pause();
-
-}
-
-});
-
-};
-
-v.onpause=resume;
-
-v.onended=resume;
-
-}
-
-/* NUESTRA HISTORIA */
-/* 22 FOTOGRAFIAS CON 22 FRASES */
-/* SIN TITULOS NI NUMERACIONES */
+/* ===================================== */
+/* HISTORIA: 22 FOTOGRAFIAS               */
+/* ===================================== */
 
 const historia=[
 
@@ -2251,6 +2178,9 @@ const historia=[
 
 ];
 
+const historyFiles=
+historia.flat().map(item=>item[0]);
+
 historia.forEach(grupo=>{
 
 const card=document.createElement('article');
@@ -2263,7 +2193,9 @@ const figure=document.createElement('figure');
 
 const img=document.createElement('img');
 
-img.src=archivo;
+img.dataset.src=archivo;
+
+img.decoding='async';
 
 img.loading='lazy';
 
@@ -2289,7 +2221,677 @@ $('timeline').append(card);
 
 });
 
-/* SOBRE Y MENSAJE DE VOZ */
+/* ===================================== */
+/* PRECARGA PROGRESIVA POR CAPITULOS      */
+/* ===================================== */
+
+function prepareNextChapter(id){
+
+switch(id){
+
+case 'intro':
+
+preloadImage('contador.jpg',true);
+
+preloadImage('final.jpg');
+
+preloadGroup(
+
+reasons.slice(0,3).map(r=>r[1])
+
+);
+
+break;
+
+case 'time':
+
+preloadGroup(
+
+reasons.map(r=>r[1])
+
+);
+
+break;
+
+case 'reasons':
+
+preloadGroup(
+
+historyFiles.slice(0,8)
+
+);
+
+break;
+
+case 'fun':
+
+preloadGroup(historyFiles);
+
+preloadImage('detalle01.jpeg');
+
+break;
+
+case 'history':
+
+preloadGroup(historyFiles);
+
+preloadImage('detalle01.jpeg');
+
+preloadImage('detalle2.png');
+
+preloadImage('para mensaje.jpg');
+
+break;
+
+case 'future':
+
+preloadImage('para mensaje.jpg',true);
+
+preloadImage('final.jpg',true);
+
+break;
+
+case 'letter':
+
+preloadImage('final.jpg',true);
+
+prepareImage($('finalPhoto'));
+
+break;
+
+}
+
+}
+
+/* PRECARGAR LAS FOTOS CERCANAS AL USUARIO */
+
+let photoObserver=null;
+
+if('IntersectionObserver' in window){
+
+photoObserver=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+const img=entry.target;
+
+prepareImage(img);
+
+photoObserver.unobserve(img);
+
+}
+
+});
+
+},{
+
+rootMargin:'700px 0px'
+
+});
+
+}
+
+function prepareHistory(){
+
+const images=[
+
+...$('timeline').querySelectorAll('img')
+
+];
+
+images.forEach((img,i)=>{
+
+if(i<4){
+
+img.loading='eager';
+
+prepareImage(img);
+
+}else if(photoObserver){
+
+photoObserver.observe(img);
+
+}else{
+
+img.src=img.dataset.src;
+
+}
+
+});
+
+}
+
+/* ===================================== */
+/* CONTROL DE AUDIO                      */
+/* ===================================== */
+
+function play(a){
+
+return a.play().catch(e=>{
+
+console.warn('No se pudo reproducir',a.src,e);
+
+});
+
+}
+
+function videoPlaying(){
+
+return [...document.querySelectorAll('video')]
+.some(v=>!v.paused&&!v.ended);
+
+}
+
+function updateBackground(){
+
+const pause=
+
+document.hidden ||
+current==='intro' ||
+current==='final' ||
+videoPlaying() ||
+!voice.paused;
+
+document.body.classList.toggle(
+
+'pauseBackground',
+pause
+
+);
+
+}
+
+function resume(){
+
+if(
+
+started &&
+voice.paused &&
+!videoPlaying()
+
+){
+
+play(music);
+
+}
+
+updateBackground();
+
+}
+
+/* ===================================== */
+/* VIDEOS PERSONALIZADOS                 */
+/* ===================================== */
+
+const videoInfo=[
+
+[
+'🐟😂',
+'Vine a la playa a pescar y terminé siendo el pescadito que Liz atrapó para toda la vida. 😂❤️'
+],
+
+[
+'🍾💃',
+'Ella conquistando mi corazón y yo conquistando la pista de baile con mi botellita en mano. 😏'
+],
+
+[
+'🐱💕',
+'Tanto presumir de hombre serio y terminé haciendo miau por amor. 😂❤️'
+],
+
+[
+'👟📞',
+'Nuestra comunicación de pareja es tan avanzada que ni siquiera necesitamos celulares. ¡Tecnología de punta! 🤣'
+],
+
+[
+'🎢😱',
+'Juramos estar juntos en las buenas y en las malas, pero nadie dijo nada de gritar como desesperados. 😂'
+],
+
+[
+'😈❤️',
+'Diosito, perdona nuestras travesuras, pero tampoco nos quites la creatividad. 😏❤️'
+]
+
+];
+
+for(let i=1;i<=6;i++){
+
+const card=document.createElement('div');
+
+card.className='videoCard';
+
+const emoji=document.createElement('div');
+
+emoji.className='videoEmoji';
+
+emoji.textContent=videoInfo[i-1][0];
+
+const v=document.createElement('video');
+
+v.src=`video ${i}.mp4`;
+
+v.controls=true;
+
+v.preload='none';
+
+v.playsInline=true;
+
+const p=document.createElement('p');
+
+p.textContent=videoInfo[i-1][1];
+
+card.append(emoji,v,p);
+
+$('videos').append(card);
+
+v.onplay=()=>{
+
+music.pause();
+
+voice.pause();
+
+document.querySelectorAll('video')
+.forEach(other=>{
+
+if(other!==v){
+
+other.pause();
+
+}
+
+});
+
+updateBackground();
+
+};
+
+v.onpause=resume;
+
+v.onended=resume;
+
+}
+
+/* ===================================== */
+/* EFECTO DE ESCRITURA                   */
+/* ===================================== */
+
+function type(el,text,delay,done){
+
+let i=0;
+
+el.textContent='';
+
+if(reducedMotion){
+
+el.textContent=text;
+
+done?.();
+
+return 0;
+
+}
+
+const t=setInterval(()=>{
+
+el.textContent=text.slice(0,++i);
+
+if(i>=text.length){
+
+clearInterval(t);
+
+done?.();
+
+}
+
+},delay);
+
+return t;
+
+}
+
+/* ===================================== */
+/* INTRODUCCION                          */
+/* ===================================== */
+
+$('start').onclick=()=>{
+
+$('start').hidden=true;
+
+$('introText').hidden=false;
+
+play(keyboard);
+
+prepareNextChapter('intro');
+
+type(
+
+$('introText'),
+
+`Hola, mi amor... ¿Cómo estás?
+
+¿Recuerdas aquel 9 de diciembre de 2023, en la fiesta de la Virgencita de Lampa?
+
+Ya son tres años de esta aventura juntos.
+
+¿Estás lista, mi Liz? ♡`,
+
+35,
+
+()=>{
+
+keyboard.pause();
+
+$('enter').hidden=false;
+
+}
+
+);
+
+};
+
+$('enter').onclick=()=>{
+
+if(navigating){
+
+return;
+
+}
+
+started=true;
+
+keyboard.pause();
+
+play(music);
+
+go('time');
+
+};
+
+/* ===================================== */
+/* NAVEGACION ESTABLE                    */
+/* ===================================== */
+
+async function go(id){
+
+if(navigating){
+
+return;
+
+}
+
+const section=$(id);
+
+if(!section){
+
+return;
+
+}
+
+navigating=true;
+
+clearInterval(finalTyping);
+
+clearParticles();
+
+document.querySelectorAll('video')
+.forEach(v=>v.pause());
+
+voice.pause();
+
+const notice=setTimeout(()=>{
+
+$('loadingNotice').hidden=false;
+
+},250);
+
+try{
+
+/* Preparar la primera imagen del capitulo */
+
+if(id==='final'){
+
+await prepareImage($('finalPhoto'));
+
+}else if(id==='history'){
+
+const firstImages=[
+
+...section.querySelectorAll('.memory img')
+
+].slice(0,2);
+
+await Promise.all(
+
+firstImages.map(img=>{
+
+img.loading='eager';
+
+return prepareImage(img);
+
+})
+
+);
+
+}else{
+
+const firstImage=
+
+section.querySelector('img[data-src]');
+
+if(firstImage){
+
+await prepareImage(firstImage);
+
+}
+
+}
+
+/* Mostrar el capitulo preparado */
+
+$('intro').hidden=true;
+
+$('main').hidden=false;
+
+$('clock').hidden=false;
+
+document.querySelectorAll('main section')
+.forEach(s=>{
+
+s.hidden=s.id!==id;
+
+s.classList.remove('entering');
+
+});
+
+current=id;
+
+if(id==='history'){
+
+prepareHistory();
+
+}else{
+
+activateImages(section);
+
+}
+
+window.scrollTo(0,0);
+
+if(id!=='final'){
+
+section.classList.add('entering');
+
+}
+
+prepareNextChapter(id);
+
+resume();
+
+updateBackground();
+
+/* DESPEDIDA */
+
+if(id==='final'){
+
+requestAnimationFrame(()=>{
+
+if(current!=='final'){
+
+return;
+
+}
+
+finalTyping=type(
+
+$('finalText'),
+
+`Gracias por tu paciencia, tu cariño y por acompañarme en mis sueños.
+
+Sé que tengo mucho por mejorar y quiero seguir aprendiendo contigo.
+
+Que Dios y nuestra Virgencita de Lampa bendigan nuestro amor y nos permitan compartir muchos años más.
+
+Felices tres años, mi amor.`,
+
+28,
+
+()=>{
+
+if(current==='final'){
+
+hearts(mobile?18:30);
+
+}
+
+}
+
+);
+
+});
+
+}
+
+}finally{
+
+clearTimeout(notice);
+
+$('loadingNotice').hidden=true;
+
+navigating=false;
+
+}
+
+}
+
+/* ===================================== */
+/* CONTADOR EN TIEMPO REAL               */
+/* ===================================== */
+
+const labels=[
+
+'AÑOS',
+'MESES',
+'DÍAS',
+'HORAS',
+'MIN',
+'SEG'
+
+];
+
+$('units').innerHTML=labels.map((l,i)=>
+
+`<div class="unit">
+
+<b id="u${i}">00</b>
+
+<small>${l}</small>
+
+</div>`
+
+).join('');
+
+const peruDateFormatter=
+
+new Intl.DateTimeFormat('en-GB',{
+
+timeZone:'America/Lima',
+year:'numeric',
+month:'numeric'
+
+});
+
+function tick(){
+
+const now=new Date();
+
+const p=Object.fromEntries(
+
+peruDateFormatter.formatToParts(now)
+.map(x=>[x.type,x.value])
+
+);
+
+let m=Math.max(
+
+0,
+
+(+p.year-2023)*12+(+p.month-12)
+
+);
+
+const base=n=>Date.UTC(2023,11+n,9,5);
+
+if(base(m)>now&&m>0){
+
+m--;
+
+}
+
+let d=Math.max(
+
+0,
+
+Math.floor((now-base(m))/1000)
+
+);
+
+[
+
+Math.floor(m/12),
+m%12,
+Math.floor(d/86400),
+Math.floor(d/3600)%24,
+Math.floor(d/60)%60,
+d%60
+
+].forEach((n,i)=>{
+
+const element=$('u'+i);
+
+const value=String(n).padStart(2,'0');
+
+if(element.textContent!==value){
+
+element.textContent=value;
+
+}
+
+});
+
+}
+
+tick();
+
+setInterval(tick,1000);
+
+/* ===================================== */
+/* SOBRE Y MENSAJE DE VOZ                */
+/* ===================================== */
 
 $('envelope').onclick=()=>{
 
@@ -2312,9 +2914,17 @@ resume();
 
 });
 
+prepareImage(
+
+$('message').querySelector('img')
+
+);
+
+prepareImage($('finalPhoto'));
+
 $('message').scrollIntoView({
 
-behavior:'smooth',
+behavior:reducedMotion?'auto':'smooth',
 block:'center'
 
 });
@@ -2327,6 +2937,8 @@ music.pause();
 
 document.querySelectorAll('video')
 .forEach(v=>v.pause());
+
+updateBackground();
 
 };
 
@@ -2353,17 +2965,32 @@ resume();
 
 };
 
-/* LLUVIA ESPECIAL DE CORAZONES EN LA DESPEDIDA */
+/* ===================================== */
+/* CORAZONES FINALES SIN SOBRECARGA       */
+/* ===================================== */
 
-function hearts(amount=35){
+const particleTimers=[];
 
-if(matchMedia(
-'(prefers-reduced-motion: reduce)'
-).matches){
+function clearParticles(){
+
+particleTimers.forEach(clearTimeout);
+
+particleTimers.length=0;
+
+document.querySelectorAll('.particle')
+.forEach(p=>p.remove());
+
+}
+
+function hearts(amount=25){
+
+if(reducedMotion){
 
 return;
 
 }
+
+clearParticles();
 
 const colors=[
 
@@ -2377,11 +3004,12 @@ const colors=[
 ];
 
 const total=mobile?
-Math.min(amount,40):amount;
+Math.min(amount,18):
+Math.min(amount,30);
 
 for(let i=0;i<total;i++){
 
-setTimeout(()=>{
+const timer=setTimeout(()=>{
 
 if(current!=='final'){
 
@@ -2400,15 +3028,63 @@ s.style.left=Math.random()*100+'%';
 s.style.color=colors[i%colors.length];
 
 s.style.fontSize=
-15+Math.random()*35+'px';
+15+Math.random()*25+'px';
 
 document.body.append(s);
 
-setTimeout(()=>s.remove(),5100);
+s.addEventListener(
 
-},i*65);
+'animationend',
+
+()=>s.remove(),
+
+{once:true}
+
+);
+
+},i*110);
+
+particleTimers.push(timer);
 
 }
+
+}
+
+/* ===================================== */
+/* AHORRO DE RECURSOS                    */
+/* ===================================== */
+
+document.addEventListener(
+
+'visibilitychange',
+
+updateBackground
+
+);
+
+/* INICIAR PRECARGA DESPUES DE LA PORTADA */
+
+function initialPreload(){
+
+prepareNextChapter('intro');
+
+}
+
+if(document.readyState==='complete'){
+
+initialPreload();
+
+}else{
+
+window.addEventListener(
+
+'load',
+
+initialPreload,
+
+{once:true}
+
+);
 
 }
 
