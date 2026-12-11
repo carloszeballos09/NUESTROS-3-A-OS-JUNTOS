@@ -186,29 +186,12 @@ padding:8px 2px;
 color:#382345;
 }
 
-.unit:nth-child(1){
-background:#ffd0e2;
-}
-
-.unit:nth-child(2){
-background:#d5b8ff;
-}
-
-.unit:nth-child(3){
-background:#b5dcff;
-}
-
-.unit:nth-child(4){
-background:#b8efd9;
-}
-
-.unit:nth-child(5){
-background:#ffe0a3;
-}
-
-.unit:nth-child(6){
-background:#ffb5a7;
-}
+.unit:nth-child(1){background:#ffd0e2;}
+.unit:nth-child(2){background:#d5b8ff;}
+.unit:nth-child(3){background:#b5dcff;}
+.unit:nth-child(4){background:#b8efd9;}
+.unit:nth-child(5){background:#ffe0a3;}
+.unit:nth-child(6){background:#ffb5a7;}
 
 .unit b{
 display:block;
@@ -242,12 +225,14 @@ transform:none;
 }
 }
 
+/* MARCOS DE FOTOGRAFIAS */
+
 .photoFrame{
 width:min(100%,460px);
 margin:30px auto;
 padding:12px;
 background:linear-gradient(145deg,#ffe2ee,#e0d0ff);
-border-radius:9px;
+border-radius:12px;
 color:#65447e;
 box-shadow:0 12px 35px #0004;
 }
@@ -257,7 +242,7 @@ display:block;
 width:100%;
 max-height:480px;
 object-fit:contain;
-border-radius:5px;
+border-radius:6px;
 }
 
 .photoFrame p{
@@ -279,7 +264,7 @@ background:linear-gradient(145deg,#d5edff,#e2d7ff);
 background:linear-gradient(145deg,#c7f3df,#fff0cc);
 }
 
-/* CORAZONES INTERACTIVOS */
+/* DIEZ CORAZONES */
 
 .grid{
 display:grid;
@@ -333,7 +318,7 @@ color:#c73d79;
 }
 
 .reason.done{
-outline:2px solid #fff;
+outline:2px solid white;
 }
 
 .track{
@@ -402,10 +387,11 @@ max-width:850px;
 }
 
 .videoCard{
-padding:14px;
+padding:16px;
 border-radius:22px;
 color:#50365e;
 box-shadow:0 10px 30px #0003;
+border:2px solid #ffffff66;
 }
 
 .videoCard:nth-child(1){
@@ -432,26 +418,16 @@ background:linear-gradient(145deg,#d4f7e8,#a6e8cc);
 background:linear-gradient(145deg,#ffe3d7,#ffb5a7);
 }
 
-.videoCard h3{
-font-size:23px;
-margin:12px 0;
-}
-
 .videoCard p{
-font-size:16px;
+font-size:19px;
 font-style:italic;
 line-height:1.6;
-margin:15px 8px;
+margin:18px 8px 8px;
 }
 
-.videoBadge{
-display:inline-block;
-background:#ffffff99;
-border-radius:20px;
-padding:7px 14px;
-font-size:12px;
-font-weight:bold;
-letter-spacing:1px;
+.videoEmoji{
+font-size:30px;
+margin:0 0 12px;
 }
 
 video{
@@ -475,9 +451,9 @@ border-left:3px solid #e8b4d5;
 
 .memory{
 position:relative;
-padding:14px;
+padding:15px;
 margin-bottom:35px;
-border-radius:10px;
+border-radius:14px;
 color:#65447e;
 box-shadow:0 12px 30px #0003;
 }
@@ -520,16 +496,27 @@ line-height:27px;
 font-size:17px;
 }
 
+.memory figure{
+margin:0;
+padding:0;
+}
+
+.memory figure+figure{
+border-top:2px dashed #65447e44;
+padding-top:22px;
+margin-top:22px;
+}
+
 .memory img{
 display:block;
 width:100%;
 max-height:460px;
 object-fit:contain;
-border-radius:6px;
+border-radius:8px;
 margin:0 auto 12px;
 }
 
-.memory p{
+.memory figcaption{
 font-size:21px;
 font-style:italic;
 line-height:1.6;
@@ -537,9 +524,10 @@ padding:12px 10px;
 margin:5px 0;
 }
 
-.memory .miniHeart{
-font-size:22px;
+.miniHeart{
+font-size:23px;
 color:#bd578b;
+padding-bottom:5px;
 }
 
 /* SUEÑOS */
@@ -562,29 +550,12 @@ font-size:17px;
 box-shadow:0 5px 15px #0002;
 }
 
-.dream:nth-child(1){
-background:#ffd0e2;
-}
-
-.dream:nth-child(2){
-background:#dfcaff;
-}
-
-.dream:nth-child(3){
-background:#c4e4ff;
-}
-
-.dream:nth-child(4){
-background:#ffe0a3;
-}
-
-.dream:nth-child(5){
-background:#c4f0dc;
-}
-
-.dream:nth-child(6){
-background:#ffc7b9;
-}
+.dream:nth-child(1){background:#ffd0e2;}
+.dream:nth-child(2){background:#dfcaff;}
+.dream:nth-child(3){background:#c4e4ff;}
+.dream:nth-child(4){background:#ffe0a3;}
+.dream:nth-child(5){background:#c4f0dc;}
+.dream:nth-child(6){background:#ffc7b9;}
 
 .dream input{
 width:20px;
@@ -693,6 +664,8 @@ opacity:0;
 }
 }
 
+/* ADAPTACION A COMPUTADORAS */
+
 @media(min-width:650px){
 
 .grid{
@@ -710,6 +683,7 @@ grid-template-columns:repeat(2,1fr);
 *,*:before{
 animation-duration:.01ms!important;
 transition-duration:.01ms!important;
+scroll-behavior:auto!important;
 }
 
 }
@@ -719,7 +693,7 @@ transition-duration:.01ms!important;
 
 <body>
 
-<!-- AUDIOS -->
+<!-- ARCHIVOS DE AUDIO -->
 
 <audio id="music"
 loop
@@ -771,9 +745,7 @@ Descubre nuestra historia ♡
 <div id="clock" hidden>
 
 <p class="tag" style="margin:0 0 9px">
-
 Nuestro tiempo juntos ♡
-
 </p>
 
 <div class="units" id="units"></div>
@@ -867,16 +839,14 @@ Nuestra felicidad continúa ♡
 <div>
 
 <button class="back" onclick="go('time')">
-
 ← Anterior
-
 </button>
 
 </div>
 
 </section>
 
-<!-- CAPITULO 3 -->
+<!-- CAPITULO 3: VIDEOS -->
 
 <section id="fun" hidden>
 
@@ -884,24 +854,25 @@ Nuestra felicidad continúa ♡
 
 <div class="decoracion">😂 💕 🤭</div>
 
-<h2>Las locuras de Carlos &amp; Liz</h2>
+<h2>Mucho amor, poca cordura</h2>
 
 <p>
-Porque una pareja que se ríe junta
-tiene historias que jamás se olvidan.
+Tres años de relación y todavía
+no sabemos comportarnos. 😂❤️
 </p>
 
 <p>
-Bienvenida a nuestro pequeño archivo
-de evidencias comprometedoras. 😂
+Dicen que el amor nos vuelve locos...
+Nosotros claramente exageramos.
 </p>
 
 <div id="videos" class="videos"></div>
 
 <p>
-Definitivamente, lo nuestro no tiene remedio.
-Y qué bonito que sea así. ❤️
+Que nunca se nos cure esta bonita locura.
 </p>
+
+<div class="decoracion">🤣 ❤️ 🐄</div>
 
 <button class="btn" onclick="go('history')">
 
@@ -912,23 +883,19 @@ Sigamos recordando ♡
 <div>
 
 <button class="back" onclick="go('reasons')">
-
 ← Anterior
-
 </button>
 
 </div>
 
 </section>
 
-<!-- CAPITULO 4 -->
+<!-- CAPITULO 4: NUESTRA HISTORIA -->
 
 <section id="history" hidden>
 
 <p class="tag">
-
 04 / 07 · 2023 — 2026
-
 </p>
 
 <div class="decoracion">♡ ✦ ♡</div>
@@ -964,9 +931,7 @@ Todavía tengo algo para ti ♡
 <div>
 
 <button class="back" onclick="go('fun')">
-
 ← Anterior
-
 </button>
 
 </div>
@@ -988,58 +953,38 @@ Quiero seguir aprendiendo contigo
 y construyendo un futuro juntos.
 </p>
 
-<h3>
-Nuestra lista de sueños por cumplir
-</h3>
+<h3>Nuestra lista de sueños por cumplir</h3>
 
 <div class="dreams">
 
 <label class="dream">
-
 <input type="checkbox">
-
 🌎 Conocer nuevos lugares.
-
 </label>
 
 <label class="dream">
-
 <input type="checkbox">
-
 ⭐ Cumplir nuestras metas y proyectos.
-
 </label>
 
 <label class="dream">
-
 <input type="checkbox">
-
 🙏 Seguir compartiendo nuestra fe y costumbres.
-
 </label>
 
 <label class="dream">
-
 <input type="checkbox">
-
 🎶 Más viajes y morenadas.
-
 </label>
 
 <label class="dream">
-
 <input type="checkbox">
-
 📸 Crear recuerdos inolvidables.
-
 </label>
 
 <label class="dream">
-
 <input type="checkbox">
-
 ❤️ Seguir caminando de la mano.
-
 </label>
 
 </div>
@@ -1071,9 +1016,7 @@ Escucha lo que tengo que decirte ♡
 <div>
 
 <button class="back" onclick="go('history')">
-
 ← Anterior
-
 </button>
 
 </div>
@@ -1107,9 +1050,7 @@ aria-label="Abrir mensaje de voz">
 </button>
 
 <p id="envelopeHint">
-
 Toca el sobre para abrirlo, mi amor.
-
 </p>
 
 <div id="message" hidden>
@@ -1135,9 +1076,7 @@ src="MENSAJE DESPEDIDA.mp3">
 </audio>
 
 <p id="voiceHint">
-
 Con todo mi amor y mi cariño, Carlos.
-
 </p>
 
 <button id="nextVoice"
@@ -1162,9 +1101,7 @@ Continuar sin escuchar
 <div>
 
 <button class="back" onclick="go('future')">
-
 ← Anterior
-
 </button>
 
 </div>
@@ -1178,9 +1115,7 @@ Continuar sin escuchar
 <div class="finalCover">
 
 <p class="tag">
-
 07 / 07 · Todavía nos quedan páginas por escribir
-
 </p>
 
 <div class="decoracion">♡ ✦ ♡</div>
@@ -1194,15 +1129,11 @@ Continuar sin escuchar
 <div class="infinity">∞</div>
 
 <p>
-
 09.12.2023 — Nuestra historia continúa...
-
 </p>
 
 <p class="tag">
-
 Con todo mi amor y mi cariño · Carlos
-
 </p>
 
 <button class="btn" onclick="location.reload()">
@@ -1212,9 +1143,7 @@ Volver a vivir nuestra historia ♡
 </button>
 
 <button class="back" onclick="go('letter')">
-
 ← Anterior
-
 </button>
 
 </div>
@@ -1230,9 +1159,7 @@ Volver a vivir nuestra historia ♡
 <button class="close"
 aria-label="Cerrar"
 onclick="document.getElementById('modal').close()">
-
 ×
-
 </button>
 
 <p id="reasonNumber"></p>
@@ -1245,9 +1172,7 @@ alt="Carlos y Liz">
 <p id="reasonText"></p>
 
 <div style="color:#c05b8e;font-size:28px">
-
 ♡
-
 </div>
 
 <button class="btn"
@@ -1288,12 +1213,10 @@ console.warn('No se pudo reproducir',a.src,e)
 function resume(){
 
 if(
-
 started &&
 voice.paused &&
 ![...document.querySelectorAll('video')]
 .some(v=>!v.paused&&!v.ended)
-
 ){
 
 play(music);
@@ -1317,7 +1240,6 @@ const reduced=matchMedia(
 if(reduced){
 
 el.textContent=text;
-
 done?.();
 
 return 0;
@@ -1331,7 +1253,6 @@ el.textContent=text.slice(0,++i);
 if(i>=text.length){
 
 clearInterval(t);
-
 done?.();
 
 }
@@ -1347,7 +1268,6 @@ return t;
 $('start').onclick=()=>{
 
 $('start').hidden=true;
-
 $('introText').hidden=false;
 
 play(keyboard);
@@ -1369,7 +1289,6 @@ Ya son tres años de esta aventura juntos.
 ()=>{
 
 keyboard.pause();
-
 $('enter').hidden=false;
 
 }
@@ -1389,9 +1308,7 @@ keyboard.pause();
 play(music);
 
 $('intro').hidden=true;
-
 $('main').hidden=false;
-
 $('clock').hidden=false;
 
 go('time');
@@ -1416,7 +1333,10 @@ document.querySelectorAll('main section')
 
 current=id;
 
-window.scrollTo(0,0);
+window.scrollTo({
+top:0,
+behavior:'instant'
+});
 
 resume();
 
@@ -1447,14 +1367,12 @@ hearts();
 /* CONTADOR PERMANENTE */
 
 const labels=[
-
 'AÑOS',
 'MESES',
 'DÍAS',
 'HORAS',
 'MIN',
 'SEG'
-
 ];
 
 $('units').innerHTML=labels.map((l,i)=>
@@ -1533,7 +1451,7 @@ tick();
 
 setInterval(tick,1000);
 
-/* DIEZ RAZONES */
+/* DIEZ RAZONES POR LAS QUE TE AMO */
 
 const reasons=[
 
@@ -1657,38 +1575,38 @@ $('modal').close();
 
 });
 
-/* VIDEOS DIVERTIDOS */
+/* VIDEOS SIN TITULOS NI NUMERACIONES */
 
 const videoInfo=[
 
 [
-'😂 Material clasificado',
-'Este video debería estar bajo secreto de Estado, pero aquí estamos.'
+'😂',
+'Contigo hasta hacer el ridículo es romántico.'
 ],
 
 [
-'🤭 Cero seriedad',
-'Cuando intentamos comportarnos como adultos responsables.'
+'🤭',
+'Dos adultos, cero madurez y mucho amor.'
 ],
 
 [
-'🤣 Evidencia número tres',
-'Definitivamente, juntos somos un peligro para la tranquilidad.'
+'🤣',
+'Lo nuestro es amor con efectos secundarios.'
 ],
 
 [
-'🐄 Amor y locura',
-'El amor es bonito, pero nuestras ocurrencias son otro nivel.'
+'🐄❤️',
+'Mi persona favorita para hacer tonterías.'
 ],
 
 [
-'😜 Sin filtro',
-'Lo mejor de nosotros es que podemos ser nosotros mismos.'
+'😜',
+'Menos vergüenza, más felicidad.'
 ],
 
 [
-'❤️ Nuestro propio espectáculo',
-'Que nunca nos falten estas risas y esas ganas de hacer tonterías juntos.'
+'💕',
+'Que nunca se nos cure esta bonita locura.'
 ]
 
 ];
@@ -1699,31 +1617,25 @@ const card=document.createElement('div');
 
 card.className='videoCard';
 
-const badge=document.createElement('span');
+const emoji=document.createElement('div');
 
-badge.className='videoBadge';
+emoji.className='videoEmoji';
 
-badge.textContent='CARLOS & LIZ · SIN FILTRO';
-
-const title=document.createElement('h3');
-
-title.textContent=videoInfo[i-1][0];
+emoji.textContent=videoInfo[i-1][0];
 
 const v=document.createElement('video');
 
 v.src=`video ${i}.mp4`;
 
 v.controls=true;
-
 v.preload='none';
-
 v.playsInline=true;
 
 const p=document.createElement('p');
 
 p.textContent=videoInfo[i-1][1];
 
-card.append(badge,title,v,p);
+card.append(emoji,v,p);
 
 $('videos').append(card);
 
@@ -1752,112 +1664,183 @@ v.onended=resume;
 
 }
 
-/* NUESTRA HISTORIA CON FRASES DE AMOR */
+/* NUESTRA HISTORIA */
+/* 22 FOTOGRAFIAS Y 22 FRASES DE AMOR */
+/* SIN TITULOS NI NUMERACIONES VISIBLES */
 
-const frasesAmor=[
+const historia=[
 
-"Bendito aquel día en que nuestros caminos se encontraron.",
+[
+[
+'historia 1.jpg',
+'Bendito aquel día en que nuestros caminos se encontraron.'
+]
+],
 
-"De tantas casualidades, tú eres mi favorita.",
+[
+[
+'historia 2.jpg',
+'De tantas casualidades, tú eres mi favorita.'
+]
+],
 
-"Mi lugar favorito siempre será a tu lado.",
+[
+[
+'historia 3.jpg',
+'Mi lugar favorito siempre será a tu lado.'
+]
+],
 
-"Contigo, hasta los días sencillos se vuelven extraordinarios.",
+[
+[
+'hidtoria 4.jpg',
+'Contigo, hasta los días sencillos se vuelven extraordinarios.'
+]
+],
 
-"No importa el destino, mientras viajemos juntos.",
+[
+[
+'historia 5.jpeg',
+'No importa el destino, mientras viajemos juntos.'
+]
+],
 
-"Qué bonito coincidir contigo en esta vida.",
+[
+[
+'historia 6.jpg',
+'Qué bonito coincidir contigo en esta vida.'
+]
+],
 
-"Tu sonrisa es una de mis mayores alegrías.",
+[
+[
+'historia 7.jpg',
+'Tu sonrisa es una de mis mayores alegrías.'
+]
+],
 
-"Si pudiera volver a elegir, volvería a elegirte a ti.",
-
-"La vida es más bonita cuando la comparto contigo.",
-
-"Que nunca nos falten motivos para reír juntos.",
-
-"Eres esa parte de mi vida que quiero seguir cuidando.",
-
-"Entre tantas personas, mi corazón te encontró a ti.",
-
-"Contigo aprendí que la felicidad también está en los pequeños detalles.",
-
-"Que nuestras locuras nunca pierdan su magia.",
-
-"No somos perfectos, pero nuestra historia es única.",
-
-"Quiero seguir descubriendo el mundo de tu mano.",
-
-"Que nuestra Virgencita de Lampa siempre bendiga nuestro amor.",
-
-"Gracias por ser mi compañera de sueños y aventuras.",
-
-"Tres años juntos y todavía me encanta mirarte.",
-
-"Nuestra historia no termina aquí; todavía nos quedan muchas páginas por escribir."
-
-];
-
-for(let i=1;i<=20;i++){
-
-let files=[`historia ${i}.jpg`];
-
-if(i===4){
-
-files=['hidtoria 4.jpg'];
-
-}
-
-if(i===5){
-
-files=['historia 5.jpeg'];
-
-}
-
-if(i===8){
-
-files=[
-
+[
+[
 'historia 8.jpg',
-'historia 8.1.jpg'
+'Si pudiera volver a elegir, volvería a elegirte a ti.'
+],
 
-];
+[
+'historia 8.1.jpg',
+'De todos los caminos que pude tomar, qué bonito fue encontrar el que me llevó hacia ti.'
+]
+],
 
-}
+[
+[
+'historia 9.jpg',
+'La vida es más bonita cuando la comparto contigo.'
+]
+],
 
-if(i===17){
+[
+[
+'historia 10.jpg',
+'Que nunca nos falten motivos para reír juntos.'
+]
+],
 
-files=[
+[
+[
+'historia 11.jpg',
+'Eres esa parte de mi vida que quiero seguir cuidando.'
+]
+],
 
+[
+[
+'historia 12.jpg',
+'Entre tantas personas, mi corazón te encontró a ti.'
+]
+],
+
+[
+[
+'historia 13.jpg',
+'Contigo aprendí que la felicidad también está en los pequeños detalles.'
+]
+],
+
+[
+[
+'historia 14.jpg',
+'Que nuestras locuras nunca pierdan su magia.'
+]
+],
+
+[
+[
+'historia 15.jpg',
+'No somos perfectos, pero nuestra historia es única.'
+]
+],
+
+[
+[
+'historia 16.jpg',
+'Quiero seguir descubriendo el mundo de tu mano.'
+]
+],
+
+[
+[
 'historia 17.jpg',
-'hisotria 17.jpg'
+'Que nuestra Virgencita de Lampa siempre bendiga nuestro amor.'
+],
+
+[
+'hisotria 17.jpg',
+'Que la fe que nos acompaña nos permita compartir muchos años más.'
+]
+],
+
+[
+[
+'historia 18.jpg',
+'Gracias por ser mi compañera de sueños y aventuras.'
+]
+],
+
+[
+[
+'historia 19.jpg',
+'Tres años juntos y todavía me encanta mirarte.'
+]
+],
+
+[
+[
+'historia 20.jpg',
+'Nuestra historia no termina aquí; todavía nos quedan muchas páginas por escribir.'
+]
+]
 
 ];
 
-}
+historia.forEach(grupo=>{
 
-const a=document.createElement('article');
+const card=document.createElement('article');
 
-a.className='memory';
+card.className='memory';
 
-files.forEach(file=>{
+grupo.forEach(([archivo,frase])=>{
+
+const figure=document.createElement('figure');
 
 const img=document.createElement('img');
 
-img.src=file;
-
+img.src=archivo;
 img.loading='lazy';
-
 img.alt='Carlos y Liz';
 
-a.append(img);
+const caption=document.createElement('figcaption');
 
-});
-
-const frase=document.createElement('p');
-
-frase.textContent=
-'“'+frasesAmor[i-1]+'”';
+caption.textContent='“'+frase+'”';
 
 const heart=document.createElement('div');
 
@@ -1865,11 +1848,15 @@ heart.className='miniHeart';
 
 heart.textContent='♡';
 
-a.append(frase,heart);
+figure.append(img,caption,heart);
 
-$('timeline').append(a);
+card.append(figure);
 
-}
+});
+
+$('timeline').append(card);
+
+});
 
 /* SOBRE Y MENSAJE DE VOZ */
 
@@ -1883,7 +1870,14 @@ $('message').hidden=false;
 
 music.pause();
 
-play(voice);
+voice.play().catch(error=>{
+
+console.warn(error);
+
+$('voiceHint').textContent=
+'Presiona reproducir para escuchar mi mensaje.';
+
+});
 
 $('message').scrollIntoView({
 
