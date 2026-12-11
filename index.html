@@ -1,24 +1,30 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#210637">
+<meta name="theme-color" content="#f5e6ce">
 
 <title>Carlos & Liz | Nuestros 3 años juntos</title>
 
 <style>
 
+/* PALETA GENERAL */
+
 :root{
---fondo:#210637;
---lavanda:#c77dff;
---rosa:#ff78c8;
---crema:#fff5f9;
---dorado:#ffda79;
---azul:#65caff;
---menta:#69edbd;
---coral:#ff897e;
---morado:#702da8;
+--champagne:#f5e6ce;
+--marfil:#fffdf7;
+--dorado:#b88a35;
+--oro:#e8bd65;
+--cafe:#493324;
+--vino:#9c1645;
+--fucsia:#ed167d;
+--violeta:#8e32d4;
+--azul:#1769e8;
+--turquesa:#00aeb8;
+--verde:#009e72;
+--coral:#f75c49;
 }
 
 *{
@@ -31,9 +37,9 @@ scroll-behavior:smooth;
 
 body{
 margin:0;
-font-family:Georgia,serif;
-background:#160326;
-color:var(--crema);
+font-family:Georgia,"Times New Roman",serif;
+background:var(--champagne);
+color:var(--cafe);
 text-align:center;
 overflow-x:hidden;
 }
@@ -42,123 +48,148 @@ overflow-x:hidden;
 display:none!important;
 }
 
-/* FONDO ROMANTICO ANIMADO */
+/* FONDO CHAMPAGNE ANIMADO */
 
-#loveBackground{
+#silkBackground{
 position:fixed;
 inset:0;
 overflow:hidden;
 pointer-events:none;
 z-index:0;
-background:
-radial-gradient(ellipse at 20% 35%,#7909b888,transparent 55%),
-radial-gradient(ellipse at 75% 70%,#a51aca66,transparent 50%),
-radial-gradient(ellipse at 50% 10%,#520ca9,transparent 60%),
-#160326;
-}
-
-.aurora{
-position:absolute;
-inset:-25%;
-background:
-radial-gradient(ellipse at 30% 40%,#b72cff55,transparent 35%),
-radial-gradient(ellipse at 70% 60%,#ff36bd33,transparent 35%);
-filter:blur(45px);
-animation:auroraMove 18s ease-in-out infinite alternate;
-}
-
-@keyframes auroraMove{
-0%{
-transform:translate(-5%,-5%) scale(1);
-}
-100%{
-transform:translate(8%,10%) scale(1.15);
-}
-}
-
-/* CORAZONES LUMINOSOS */
-
-.floatingHeart{
-position:absolute;
-bottom:-150px;
-left:var(--x);
-width:var(--size);
-height:var(--size);
-opacity:0;
-animation:floatLove var(--duration) linear infinite;
-animation-delay:var(--delay);
-}
-
-.heartShape{
-width:100%;
-height:100%;
 background:linear-gradient(
-145deg,
-#fff0ff,
-var(--color) 45%,
-#b62ee9
+135deg,
+#fffdf7,
+#f5e6ce,
+#fff7e8,
+#e9d2aa,
+#fffdf7
 );
-clip-path:path("M 50 90 C 20 65 0 45 0 25 C 0 -5 35 -10 50 15 C 65 -10 100 -5 100 25 C 100 45 80 65 50 90 Z");
+background-size:300% 300%;
+animation:champagneFlow 20s ease infinite;
 }
 
-.floatingHeart svg{
-width:100%;
-height:100%;
-overflow:visible;
-filter:drop-shadow(0 0 9px var(--color));
-}
-
-@keyframes floatLove{
-
-0%{
-transform:translate3d(0,0,0) rotate(-15deg) scale(.7);
-opacity:0;
-}
-
-12%{
-opacity:var(--opacity);
-}
-
-40%{
-transform:translate3d(45px,-45vh,0) rotate(15deg) scale(1);
-}
-
-70%{
-transform:translate3d(-35px,-85vh,0) rotate(-10deg) scale(.9);
-opacity:var(--opacity);
-}
-
-100%{
-transform:translate3d(30px,calc(-100vh - 300px),0) rotate(20deg) scale(1.1);
-opacity:0;
-}
-
-}
-
-/* DESTELLOS */
-
-.sparkle{
-position:absolute;
-width:3px;
-height:3px;
-border-radius:50%;
-background:white;
-box-shadow:0 0 9px 3px #efc4ff;
-animation:twinkle 3s ease-in-out infinite;
-}
-
-@keyframes twinkle{
+@keyframes champagneFlow{
 0%,100%{
-opacity:.1;
-transform:scale(.6);
+background-position:0% 50%;
 }
 50%{
-opacity:1;
-transform:scale(1.5);
+background-position:100% 50%;
 }
 }
 
-/* CONTENIDO SOBRE EL FONDO */
+/* ONDAS DE SEDA */
+
+.silk{
+position:absolute;
+width:160%;
+height:70%;
+left:-30%;
+border-radius:50%;
+filter:blur(12px);
+}
+
+.silk.one{
+top:-30%;
+background:linear-gradient(
+180deg,
+transparent,
+#ffffffaa,
+#c9a05b55,
+#ffffffcc,
+transparent
+);
+transform:rotate(-20deg);
+animation:silkOne 18s ease-in-out infinite alternate;
+}
+
+.silk.two{
+bottom:-25%;
+background:linear-gradient(
+180deg,
+transparent,
+#d5b77d66,
+#ffffffdd,
+#edcf9c88,
+transparent
+);
+transform:rotate(25deg);
+animation:silkTwo 23s ease-in-out infinite alternate;
+}
+
+.silk.three{
+top:30%;
+background:linear-gradient(
+180deg,
+transparent,
+#fffdf799,
+#e7c99244,
+#ffffffbb,
+transparent
+);
+transform:rotate(-35deg);
+animation:silkThree 26s ease-in-out infinite alternate;
+}
+
+@keyframes silkOne{
+from{
+transform:translate(-5%,-5%) rotate(-20deg);
+}
+to{
+transform:translate(8%,18%) rotate(-10deg);
+}
+}
+
+@keyframes silkTwo{
+from{
+transform:translate(0,0) rotate(25deg);
+}
+to{
+transform:translate(-10%,-15%) rotate(12deg);
+}
+}
+
+@keyframes silkThree{
+from{
+transform:translate(-5%,0) rotate(-35deg);
+}
+to{
+transform:translate(10%,12%) rotate(-20deg);
+}
+}
+
+/* LINEAS DORADAS ELEGANTES */
+
+.goldLine{
+position:absolute;
+width:150%;
+height:60%;
+left:-25%;
+border:1px solid #b88a3533;
+border-radius:50%;
+}
+
+.goldLine.first{
+top:-15%;
+transform:rotate(-25deg);
+animation:goldMovement 20s ease-in-out infinite alternate;
+}
+
+.goldLine.second{
+bottom:-15%;
+transform:rotate(20deg);
+animation:goldMovement 25s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes goldMovement{
+from{
+transform:translateY(-25px) rotate(-15deg);
+}
+to{
+transform:translateY(40px) rotate(15deg);
+}
+}
+
+/* CONTENIDO PRINCIPAL */
 
 header,main{
 position:relative;
@@ -172,26 +203,29 @@ cursor:pointer;
 }
 
 button:focus-visible{
-outline:3px solid white;
-outline-offset:5px;
+outline:3px solid #9c1645;
+outline-offset:4px;
 }
 
 h1{
-font-size:clamp(40px,9vw,75px);
+font-size:clamp(42px,9vw,78px);
 font-weight:normal;
 margin:20px 0;
 }
 
 h2{
-font-size:clamp(28px,6vw,43px);
+font-size:clamp(29px,6vw,45px);
 font-weight:normal;
 line-height:1.3;
-color:#fff0ff;
-text-shadow:0 0 18px #e56aff88;
+color:#8b5c20;
+}
+
+h3{
+color:#77501f;
 }
 
 p{
-font-size:17px;
+font-size:18px;
 line-height:1.8;
 }
 
@@ -199,33 +233,41 @@ line-height:1.8;
 font-size:12px;
 letter-spacing:3px;
 text-transform:uppercase;
-color:var(--dorado);
+color:#916427;
+font-weight:bold;
 }
 
+.decoracion{
+font-size:25px;
+letter-spacing:9px;
+color:#b88a35;
+margin:18px auto;
+}
+
+/* BOTONES DORADOS */
+
 .btn{
-border:1px solid #ffffff88;
+border:1px solid #a9782d;
 border-radius:40px;
 padding:17px 28px;
 background:linear-gradient(
 120deg,
-#ff4ca9,
-#b46bff,
-#6dcaff,
-#ff4ca9
+#b98735,
+#f3d58d,
+#d2a64f,
+#fff0bd,
+#b98735
 );
 background-size:300% 300%;
-color:white;
+color:#493018;
 font-weight:bold;
 margin:20px 5px;
-text-shadow:0 1px 4px #42005a;
-box-shadow:
-0 0 20px #e33aff66,
-0 8px 25px #0004;
-transition:transform .25s;
-animation:buttonGlow 7s ease infinite;
+box-shadow:0 6px 18px #79521f30;
+transition:transform .25s,box-shadow .25s;
+animation:goldButton 9s ease infinite;
 }
 
-@keyframes buttonGlow{
+@keyframes goldButton{
 0%,100%{
 background-position:0% 50%;
 }
@@ -236,7 +278,7 @@ background-position:100% 50%;
 
 .btn:hover{
 transform:translateY(-3px);
-box-shadow:0 0 30px #ff79d4;
+box-shadow:0 9px 24px #79521f55;
 }
 
 .btn:active{
@@ -244,20 +286,12 @@ transform:scale(.96);
 }
 
 .back{
-border:1px solid #e8b4ff88;
-background:#480b7166;
-color:var(--crema);
+border:1px solid #b88a3577;
+background:#fffdf7bb;
+color:#795322;
 padding:12px 22px;
 border-radius:30px;
 margin:10px;
-}
-
-.decoracion{
-font-size:24px;
-letter-spacing:10px;
-color:#ff90dc;
-margin:15px auto;
-text-shadow:0 0 15px #ff4fd6;
 }
 
 /* PORTADA */
@@ -271,16 +305,26 @@ align-items:center;
 justify-content:center;
 padding:35px 24px;
 background:
-linear-gradient(145deg,#42035c44,#19032caa),
+linear-gradient(
+145deg,
+#2e1b1744,
+#342015b8
+),
 url('portada.jpg') center/cover;
-isolation:isolate;
+color:#fffdf7;
 }
 
 .cover h1{
-color:#fff2fa;
-text-shadow:
-0 0 25px #e44dff,
-0 3px 20px #0008;
+color:#fff3d1;
+text-shadow:0 3px 20px #0009;
+}
+
+.cover .tag{
+color:#ffe3a3;
+}
+
+.cover .decoracion{
+color:#ffdfa0;
 }
 
 .typed{
@@ -288,45 +332,36 @@ white-space:pre-line;
 max-width:620px;
 font-size:clamp(18px,4.5vw,24px);
 line-height:1.8;
+}
+
+.cover .typed{
 text-shadow:0 2px 10px #000;
 }
 
 .heart{
 font-size:65px;
-color:#ff85d5;
-animation:pulse 2s infinite;
-text-shadow:
-0 0 15px #ff5cce,
-0 0 35px #d72cff;
+color:#f4d38a;
+animation:pulse 2.5s infinite;
+text-shadow:0 0 20px #ffdc9888;
 }
 
 @keyframes pulse{
 50%{
-transform:scale(1.15);
+transform:scale(1.12);
 }
 }
 
-/* CORAZONES SOBRE PORTADA Y DESPEDIDA */
-
-.coverHearts{
-position:absolute;
-inset:0;
-overflow:hidden;
-pointer-events:none;
-z-index:-1;
-}
-
-/* CONTADOR */
+/* CONTADOR PERMANENTE */
 
 #clock{
 position:sticky;
 top:0;
 z-index:100;
-background:#210638ee;
+background:#fffaf0ee;
 backdrop-filter:blur(12px);
 padding:10px 7px;
-box-shadow:0 4px 25px #a51aca44;
-border-bottom:1px solid #d882ff66;
+box-shadow:0 4px 20px #8c61251f;
+border-bottom:2px solid #d8b66b;
 }
 
 .units{
@@ -340,39 +375,40 @@ margin:auto;
 .unit{
 flex:1;
 max-width:85px;
-border-radius:12px;
-padding:8px 2px;
-color:#350d49;
-box-shadow:0 0 12px #ffffff22;
+border-radius:10px;
+padding:9px 2px;
+color:white;
+border:1px solid #ffffff88;
+box-shadow:0 3px 10px #0002;
 }
 
 .unit:nth-child(1){
-background:linear-gradient(145deg,#ff9bd8,#ff54b2);
+background:linear-gradient(145deg,#ed167d,#b70056);
 }
 
 .unit:nth-child(2){
-background:linear-gradient(145deg,#e3b4ff,#b775ff);
+background:linear-gradient(145deg,#a346ec,#6421aa);
 }
 
 .unit:nth-child(3){
-background:linear-gradient(145deg,#b1edff,#63c7ff);
+background:linear-gradient(145deg,#268aff,#1255bb);
 }
 
 .unit:nth-child(4){
-background:linear-gradient(145deg,#b0ffdf,#57dfa8);
+background:linear-gradient(145deg,#00b9b9,#007d91);
 }
 
 .unit:nth-child(5){
-background:linear-gradient(145deg,#fff1b5,#ffbf47);
+background:linear-gradient(145deg,#dca63b,#a87516);
 }
 
 .unit:nth-child(6){
-background:linear-gradient(145deg,#ffc3ae,#ff827a);
+background:linear-gradient(145deg,#ff624c,#cf263a);
 }
 
 .unit b{
 display:block;
-font-size:clamp(18px,5vw,27px);
+font-size:clamp(18px,5vw,28px);
 font-weight:bold;
 }
 
@@ -402,19 +438,22 @@ transform:none;
 }
 }
 
+section>p:not(.tag){
+max-width:680px;
+margin:18px auto;
+}
+
 /* MARCOS DE FOTOGRAFIAS */
 
 .photoFrame{
 width:min(100%,460px);
 margin:30px auto;
-padding:13px;
-background:linear-gradient(145deg,#ffb5df,#c78aff);
-border:2px solid #ffffff88;
+padding:12px;
+background:linear-gradient(145deg,#f02b88,#8e32d4);
+border:2px solid #ffffff;
 border-radius:15px;
-color:#491260;
-box-shadow:
-0 0 25px #e34dff55,
-0 12px 35px #0004;
+color:white;
+box-shadow:0 12px 30px #5c38252b;
 }
 
 .photoFrame img{
@@ -423,7 +462,7 @@ width:100%;
 max-height:480px;
 object-fit:contain;
 border-radius:8px;
-border:3px solid #ffffffaa;
+border:3px solid #ffffffcc;
 }
 
 .photoFrame p{
@@ -434,21 +473,19 @@ line-height:1.6;
 }
 
 .photoFrame.gold{
-background:linear-gradient(145deg,#fff0ac,#ffad65);
-box-shadow:0 0 25px #ffb94b66;
+background:linear-gradient(145deg,#f6d88a,#b7832e);
+color:#493018;
 }
 
 .photoFrame.blue{
-background:linear-gradient(145deg,#a9edff,#ae8bff);
-box-shadow:0 0 25px #6ebdff66;
+background:linear-gradient(145deg,#1769e8,#6031b7);
 }
 
 .photoFrame.mint{
-background:linear-gradient(145deg,#9effd6,#e3ffad);
-box-shadow:0 0 25px #72ffba44;
+background:linear-gradient(145deg,#00aeb8,#007c66);
 }
 
-/* DIEZ CORAZONES */
+/* DIEZ CORAZONES INTERACTIVOS */
 
 .grid{
 display:grid;
@@ -459,12 +496,12 @@ margin:30px auto;
 }
 
 .reason{
-border:2px solid #ffffff99;
-border-radius:22px;
+border:2px solid #ffffffaa;
+border-radius:20px;
 padding:24px 8px;
-color:#491260;
+color:white;
 font-weight:bold;
-box-shadow:0 0 18px #e858ff44;
+box-shadow:0 6px 18px #0002;
 transition:transform .25s;
 }
 
@@ -472,45 +509,44 @@ transition:transform .25s;
 display:block;
 font-size:48px;
 margin-bottom:10px;
-text-shadow:0 0 12px #ffffff88;
+text-shadow:0 0 12px #ffffff66;
 }
 
 .reason:nth-child(5n+1){
-background:linear-gradient(145deg,#ffb6dc,#ff63af);
+background:linear-gradient(145deg,#ff3292,#c5005b);
 }
 
 .reason:nth-child(5n+2){
-background:linear-gradient(145deg,#e9c1ff,#b77bff);
+background:linear-gradient(145deg,#a848f2,#6b24b7);
 }
 
 .reason:nth-child(5n+3){
-background:linear-gradient(145deg,#b9f1ff,#65caff);
+background:linear-gradient(145deg,#2995ff,#1259c4);
 }
 
 .reason:nth-child(5n+4){
-background:linear-gradient(145deg,#b8ffde,#62e8ae);
+background:linear-gradient(145deg,#00bda7,#008363);
 }
 
 .reason:nth-child(5n+5){
-background:linear-gradient(145deg,#fff1b5,#ffbd55);
+background:linear-gradient(145deg,#f28a22,#d44b18);
 }
 
 .reason:hover{
-transform:translateY(-4px);
-box-shadow:0 0 30px #f7b6ff;
+transform:translateY(-5px);
 }
 
 .reason.done span{
-color:#dc167e;
+color:#ffe09c;
 }
 
 .reason.done{
-outline:2px solid white;
+outline:2px solid #b88a35;
 }
 
 .track{
 height:10px;
-background:#ffffff22;
+background:#d8c8ae;
 border-radius:20px;
 overflow:hidden;
 max-width:450px;
@@ -520,25 +556,37 @@ margin:auto;
 #bar{
 height:100%;
 width:0;
-background:linear-gradient(90deg,#ff4da6,#b67bff,#65ffcb);
+background:linear-gradient(
+90deg,
+#ed167d,
+#8e32d4,
+#1769e8,
+#00aeb8,
+#dca63b
+);
 transition:width .4s;
 }
 
 /* VENTANA DE DEDICATORIAS */
 
 dialog{
-border:3px solid #ff78ce;
-border-radius:22px;
-background:linear-gradient(145deg,#ffe4f6,#e0b8ff);
-color:#491260;
+border:2px solid #c59b50;
+border-radius:20px;
+background:linear-gradient(
+145deg,
+#fffdf7,
+#f5e6ce
+);
+color:#493324;
 width:min(92%,460px);
 max-height:90dvh;
 padding:24px;
-box-shadow:0 0 40px #d43bff88;
+box-shadow:0 15px 50px #0005;
 }
 
 dialog::backdrop{
-background:#160326dd;
+background:#2c1c16aa;
+backdrop-filter:blur(5px);
 }
 
 dialog img{
@@ -546,20 +594,19 @@ width:100%;
 max-height:48vh;
 object-fit:contain;
 border-radius:10px;
-border:5px solid white;
+border:4px solid #d4ad62;
 }
 
 dialog h2{
-color:#9e176f;
+color:#9c1645;
 font-size:29px;
-text-shadow:none;
 }
 
 .close{
 float:right;
 border:0;
 border-radius:50%;
-background:#b51a80;
+background:#9c1645;
 color:white;
 width:36px;
 height:36px;
@@ -576,34 +623,58 @@ max-width:850px;
 
 .videoCard{
 padding:16px;
-border-radius:22px;
-color:#42134e;
-box-shadow:0 0 25px #c73cff55;
-border:2px solid #ffffff99;
+border-radius:20px;
+color:white;
+box-shadow:0 10px 25px #0002;
+border:3px solid #ffffffbb;
 }
 
 .videoCard:nth-child(1){
-background:linear-gradient(145deg,#ffc0e1,#ff6eae);
+background:linear-gradient(
+145deg,
+#00a8e8,
+#1254bb
+);
 }
 
 .videoCard:nth-child(2){
-background:linear-gradient(145deg,#e6b9ff,#b37bff);
+background:linear-gradient(
+145deg,
+#ed167d,
+#a90053
+);
 }
 
 .videoCard:nth-child(3){
-background:linear-gradient(145deg,#b9f2ff,#65c8ff);
+background:linear-gradient(
+145deg,
+#a348e8,
+#6522a9
+);
 }
 
 .videoCard:nth-child(4){
-background:linear-gradient(145deg,#fff0ac,#ffb74d);
+background:linear-gradient(
+145deg,
+#f68a27,
+#d34a18
+);
 }
 
 .videoCard:nth-child(5){
-background:linear-gradient(145deg,#b8ffdc,#58e4ac);
+background:linear-gradient(
+145deg,
+#00bda7,
+#007e6c
+);
 }
 
 .videoCard:nth-child(6){
-background:linear-gradient(145deg,#ffc9b5,#ff817e);
+background:linear-gradient(
+145deg,
+#ff465e,
+#b71d46
+);
 }
 
 .videoCard p{
@@ -614,7 +685,7 @@ margin:18px 8px 8px;
 }
 
 .videoEmoji{
-font-size:34px;
+font-size:38px;
 margin:0 0 12px;
 animation:pulse 3s infinite;
 }
@@ -623,9 +694,9 @@ video{
 display:block;
 width:100%;
 max-height:450px;
-background:#190326;
-border-radius:13px;
-border:4px solid #ffffffbb;
+background:#241c18;
+border-radius:12px;
+border:3px solid #ffffffbb;
 }
 
 /* NUESTRA HISTORIA */
@@ -635,56 +706,56 @@ position:relative;
 padding-left:24px;
 margin:40px auto;
 max-width:680px;
-border-left:3px solid #ef8fff;
+border-left:2px solid #bd9650;
 }
 
 .memory{
 position:relative;
-padding:15px;
+padding:12px;
 margin-bottom:35px;
-border-radius:16px;
-color:#491260;
-border:2px solid #ffffff99;
-box-shadow:0 0 25px #d24cff55;
+border-radius:14px;
+color:white;
+border:2px solid #ffffffcc;
+box-shadow:0 12px 28px #65442525;
 }
 
 .memory:nth-child(6n+1){
-background:linear-gradient(145deg,#ffc5e5,#ff83c1);
+background:linear-gradient(145deg,#f32b87,#b90058);
 }
 
 .memory:nth-child(6n+2){
-background:linear-gradient(145deg,#e8c5ff,#bb8aff);
+background:linear-gradient(145deg,#a448eb,#6d27b8);
 }
 
 .memory:nth-child(6n+3){
-background:linear-gradient(145deg,#fff0b8,#ffc66a);
+background:linear-gradient(145deg,#eab750,#b37c20);
+color:#493018;
 }
 
 .memory:nth-child(6n+4){
-background:linear-gradient(145deg,#c1efff,#79cfff);
+background:linear-gradient(145deg,#278cff,#1556bd);
 }
 
 .memory:nth-child(6n+5){
-background:linear-gradient(145deg,#bdffe2,#73e8b7);
+background:linear-gradient(145deg,#00b8ad,#007c70);
 }
 
 .memory:nth-child(6n+6){
-background:linear-gradient(145deg,#ffd2bf,#ff998f);
+background:linear-gradient(145deg,#ff7053,#d62e49);
 }
 
 .memory:before{
-content:'♥';
+content:'✦';
 position:absolute;
-left:-40px;
+left:-39px;
 top:25px;
-color:#ff9be0;
-background:#450b68;
+color:#fff5dc;
+background:#b88a35;
 border-radius:50%;
 width:27px;
 height:27px;
 line-height:27px;
 font-size:17px;
-box-shadow:0 0 15px #ff55d7;
 }
 
 .memory figure{
@@ -693,7 +764,7 @@ padding:0;
 }
 
 .memory figure+figure{
-border-top:2px dashed #65447e55;
+border-top:2px solid #ffffff66;
 padding-top:22px;
 margin-top:22px;
 }
@@ -705,24 +776,27 @@ max-height:460px;
 object-fit:contain;
 border-radius:8px;
 margin:0 auto 12px;
-border:3px solid #ffffffaa;
+border:3px solid #ffffffbb;
 }
 
 .memory figcaption{
 font-size:21px;
 font-style:italic;
 line-height:1.6;
-padding:12px 10px;
+padding:18px 12px;
 margin:5px 0;
+background:#fffdf7;
+color:#493324;
+border-radius:8px;
 }
 
 .miniHeart{
 font-size:25px;
-color:#c52283;
-padding-bottom:5px;
+color:#fff2cf;
+padding:7px 0 3px;
 }
 
-/* SUEÑOS */
+/* NUESTROS SUEÑOS */
 
 .dreams{
 max-width:520px;
@@ -735,48 +809,73 @@ display:flex;
 align-items:center;
 gap:12px;
 padding:18px;
-border-radius:15px;
+border-radius:13px;
 margin-bottom:12px;
-color:#491260;
+color:white;
 font-size:17px;
-border:1px solid #ffffff99;
-box-shadow:0 0 15px #d43bff33;
+border:2px solid #ffffffaa;
+box-shadow:0 5px 14px #0002;
 }
 
-.dream:nth-child(1){background:#ff9ed3;}
-.dream:nth-child(2){background:#cba0ff;}
-.dream:nth-child(3){background:#92dfff;}
-.dream:nth-child(4){background:#ffd479;}
-.dream:nth-child(5){background:#9af2cc;}
-.dream:nth-child(6){background:#ffb2a3;}
+.dream:nth-child(1){
+background:#d91c73;
+}
+
+.dream:nth-child(2){
+background:#8537ca;
+}
+
+.dream:nth-child(3){
+background:#1769d6;
+}
+
+.dream:nth-child(4){
+background:#d78d25;
+}
+
+.dream:nth-child(5){
+background:#008d78;
+}
+
+.dream:nth-child(6){
+background:#df494e;
+}
 
 .dream input{
-width:20px;
-height:20px;
-accent-color:#b51a80;
+width:21px;
+height:21px;
+accent-color:#9c1645;
 flex-shrink:0;
 }
 
-/* SOBRE ROMANTICO */
+/* SOBRE ROMANTICO ROJO RUBI */
 
 .envelope{
 position:relative;
 display:block;
 width:min(290px,85%);
 height:185px;
-background:linear-gradient(145deg,#f96ab8,#ad5de9);
-border:2px solid #ffda79;
-border-radius:10px;
+background:linear-gradient(
+145deg,
+#b80f39,
+#780d2b
+);
+border:3px solid #d5ac55;
+border-radius:9px;
 margin:50px auto 30px;
 perspective:800px;
-box-shadow:0 0 35px #ff4fcf77;
+box-shadow:0 15px 35px #77122c44;
 }
 
 .envelope:before{
 content:'';
 position:absolute;
 inset:0;
-background:linear-gradient(145deg,#ffb7e1,#dca5ff);
+background:linear-gradient(
+145deg,
+#e52e56,
+#9b1237
+);
 clip-path:polygon(0 0,50% 65%,100% 0);
 transform-origin:top;
 transition:transform .8s;
@@ -789,15 +888,19 @@ transform:rotateX(180deg);
 .envelope span{
 position:relative;
 display:inline-block;
-background:#bc267e;
-color:#ffe6b0;
-border:2px solid #ffda79;
+background:linear-gradient(
+145deg,
+#ffe5a0,
+#b88a35
+);
+color:#8b1233;
+border:2px solid #ffe7b0;
 border-radius:50%;
 width:65px;
 height:65px;
 line-height:60px;
 font-size:35px;
-box-shadow:0 0 20px #ffdf9988;
+box-shadow:0 4px 15px #0004;
 }
 
 audio[controls]{
@@ -813,42 +916,60 @@ padding:0;
 }
 
 .finalCover{
-position:relative;
-isolation:isolate;
 min-height:85vh;
 display:flex;
 flex-direction:column;
 align-items:center;
 justify-content:flex-end;
 padding:45px 22px;
+color:#fffdf7;
 background:
-linear-gradient(160deg,#720c8044,#190326e8),
+linear-gradient(
+160deg,
+#4c2c1733,
+#2c1915e8
+),
 url('final.jpg') center/cover;
 }
 
 .finalCover h1{
-color:#ffe4f5;
-text-shadow:
-0 0 25px #ff52d3,
-0 4px 15px #000;
+color:#ffe7ae;
+text-shadow:0 4px 15px #000;
 }
 
 .finalCover h2{
-color:#ff9bdc;
+color:#ffd9b3;
+}
+
+.finalCover .tag{
+color:#f5d28b;
+}
+
+.finalCover .decoracion{
+color:#ffe0a0;
 }
 
 .finalCover p{
 max-width:600px;
 }
 
+.finalCover .typed{
+text-shadow:0 2px 8px #000;
+}
+
 .infinity{
 font-size:75px;
-color:#ffda79;
-text-shadow:0 0 25px #ffb73d;
+color:#f2ce7b;
 animation:pulse 3s infinite;
 }
 
-/* LLUVIA ESPECIAL DE CORAZONES */
+.finalCover .back{
+background:#ffffff22;
+color:white;
+border-color:#ffffff88;
+}
+
+/* LLUVIA DE CORAZONES SOLO EN MOMENTOS ESPECIALES */
 
 .particle{
 position:fixed;
@@ -856,7 +977,7 @@ bottom:-40px;
 pointer-events:none;
 z-index:500;
 animation:float 5s forwards;
-text-shadow:0 0 15px currentColor;
+text-shadow:0 2px 8px #0002;
 }
 
 @keyframes float{
@@ -880,19 +1001,14 @@ grid-template-columns:repeat(2,1fr);
 
 }
 
+/* ACCESIBILIDAD */
+
 @media(prefers-reduced-motion:reduce){
 
 *,*:before{
 animation-duration:.01ms!important;
 transition-duration:.01ms!important;
 scroll-behavior:auto!important;
-}
-
-.floatingHeart{
-animation:none!important;
-bottom:auto;
-top:var(--staticY);
-opacity:.2;
 }
 
 }
@@ -902,11 +1018,19 @@ opacity:.2;
 
 <body>
 
-<!-- FONDO PERMANENTE -->
+<!-- FONDO ANIMADO CHAMPAGNE -->
 
-<div id="loveBackground" aria-hidden="true">
+<div id="silkBackground" aria-hidden="true">
 
-<div class="aurora"></div>
+<div class="silk one"></div>
+
+<div class="silk two"></div>
+
+<div class="silk three"></div>
+
+<div class="goldLine first"></div>
+
+<div class="goldLine second"></div>
 
 </div>
 
@@ -928,11 +1052,6 @@ src="Efecto de Sonido de ESCRIBIENDO EN TECLADO.mp3">
 
 <header id="intro" class="cover">
 
-<div id="introHearts"
-class="coverHearts"
-aria-hidden="true">
-</div>
-
 <div class="heart">♡</div>
 
 <p class="tag">
@@ -944,7 +1063,9 @@ aria-hidden="true">
 <div class="decoracion">♡ ✦ ♡</div>
 
 <button id="start" class="btn">
+
 Toca aquí, tengo algo para ti ♡
+
 </button>
 
 <div id="introText"
@@ -967,7 +1088,9 @@ Descubre nuestra historia ♡
 <div id="clock" hidden>
 
 <p class="tag" style="margin:0 0 9px">
+
 Nuestro tiempo juntos ♡
+
 </p>
 
 <div class="units" id="units"></div>
@@ -981,7 +1104,9 @@ Nuestro tiempo juntos ♡
 <section id="time" hidden>
 
 <p class="tag">
+
 01 / 07 · Desde aquel diciembre
+
 </p>
 
 <div class="decoracion">✦ ♡ ✦</div>
@@ -1042,11 +1167,15 @@ Toca cada uno y descubre su secreto.
 <div class="grid" id="reasonGrid"></div>
 
 <div class="track">
+
 <div id="bar"></div>
+
 </div>
 
 <p id="count">
+
 0 de 10 corazones descubiertos
+
 </p>
 
 <button id="nextReasons"
@@ -1061,14 +1190,16 @@ Nuestra felicidad continúa ♡
 <div>
 
 <button class="back" onclick="go('time')">
+
 ← Anterior
+
 </button>
 
 </div>
 
 </section>
 
-<!-- CAPITULO 3: VIDEOS -->
+<!-- CAPITULO 3: VIDEOS PERSONALIZADOS -->
 
 <section id="fun" hidden>
 
@@ -1079,8 +1210,10 @@ Nuestra felicidad continúa ♡
 <h2>Mucho amor, poca cordura</h2>
 
 <p>
-Tres años de relación y todavía
-no sabemos comportarnos. 😂❤️
+Tres años de relación, muchas aventuras
+y suficiente evidencia para demostrar
+que ninguno de los dos está bien
+de la cabeza. 😂❤️
 </p>
 
 <p>
@@ -1091,7 +1224,9 @@ Nosotros claramente exageramos.
 <div id="videos" class="videos"></div>
 
 <p>
-Que nunca se nos cure esta bonita locura.
+Si algún día nuestros hijos preguntan
+cómo éramos de jóvenes,
+mejor escondemos estos videos. 😂❤️
 </p>
 
 <div class="decoracion">🤣 ❤️ 🐄</div>
@@ -1105,7 +1240,9 @@ Sigamos recordando ♡
 <div>
 
 <button class="back" onclick="go('reasons')">
+
 ← Anterior
+
 </button>
 
 </div>
@@ -1117,7 +1254,9 @@ Sigamos recordando ♡
 <section id="history" hidden>
 
 <p class="tag">
+
 04 / 07 · 2023 — 2026
+
 </p>
 
 <div class="decoracion">♡ ✦ ♡</div>
@@ -1153,7 +1292,9 @@ Todavía tengo algo para ti ♡
 <div>
 
 <button class="back" onclick="go('fun')">
+
 ← Anterior
+
 </button>
 
 </div>
@@ -1180,33 +1321,51 @@ y construyendo un futuro juntos.
 <div class="dreams">
 
 <label class="dream">
+
 <input type="checkbox">
+
 🌎 Conocer nuevos lugares.
+
 </label>
 
 <label class="dream">
+
 <input type="checkbox">
+
 ⭐ Cumplir nuestras metas y proyectos.
+
 </label>
 
 <label class="dream">
+
 <input type="checkbox">
+
 🙏 Seguir compartiendo nuestra fe y costumbres.
+
 </label>
 
 <label class="dream">
+
 <input type="checkbox">
+
 🎶 Más viajes y morenadas.
+
 </label>
 
 <label class="dream">
+
 <input type="checkbox">
+
 📸 Crear recuerdos inolvidables.
+
 </label>
 
 <label class="dream">
+
 <input type="checkbox">
+
 ❤️ Seguir caminando de la mano.
+
 </label>
 
 </div>
@@ -1238,7 +1397,9 @@ Escucha lo que tengo que decirte ♡
 <div>
 
 <button class="back" onclick="go('history')">
+
 ← Anterior
+
 </button>
 
 </div>
@@ -1250,7 +1411,9 @@ Escucha lo que tengo que decirte ♡
 <section id="letter" hidden>
 
 <p class="tag">
+
 06 / 07 · Un mensaje especial
+
 </p>
 
 <div class="decoracion">💌</div>
@@ -1272,7 +1435,9 @@ aria-label="Abrir mensaje de voz">
 </button>
 
 <p id="envelopeHint">
+
 Toca el sobre para abrirlo, mi amor.
+
 </p>
 
 <div id="message" hidden>
@@ -1298,7 +1463,9 @@ src="MENSAJE DESPEDIDA.mp3">
 </audio>
 
 <p id="voiceHint">
+
 Con todo mi amor y mi cariño, Carlos.
+
 </p>
 
 <button id="nextVoice"
@@ -1323,7 +1490,9 @@ Continuar sin escuchar
 <div>
 
 <button class="back" onclick="go('future')">
+
 ← Anterior
+
 </button>
 
 </div>
@@ -1336,13 +1505,10 @@ Continuar sin escuchar
 
 <div class="finalCover">
 
-<div id="finalHearts"
-class="coverHearts"
-aria-hidden="true">
-</div>
-
 <p class="tag">
+
 07 / 07 · Todavía nos quedan páginas por escribir
+
 </p>
 
 <div class="decoracion">♡ ✦ ♡</div>
@@ -1356,11 +1522,15 @@ aria-hidden="true">
 <div class="infinity">∞</div>
 
 <p>
+
 09.12.2023 — Nuestra historia continúa...
+
 </p>
 
 <p class="tag">
+
 Con todo mi amor y mi cariño · Carlos
+
 </p>
 
 <button class="btn" onclick="location.reload()">
@@ -1370,7 +1540,9 @@ Volver a vivir nuestra historia ♡
 </button>
 
 <button class="back" onclick="go('letter')">
+
 ← Anterior
+
 </button>
 
 </div>
@@ -1386,7 +1558,9 @@ Volver a vivir nuestra historia ♡
 <button class="close"
 aria-label="Cerrar"
 onclick="document.getElementById('modal').close()">
+
 ×
+
 </button>
 
 <p id="reasonNumber"></p>
@@ -1398,8 +1572,10 @@ alt="Carlos y Liz">
 
 <p id="reasonText"></p>
 
-<div style="color:#c05b8e;font-size:28px">
+<div style="color:#b88a35;font-size:28px">
+
 ♡
+
 </div>
 
 <button class="btn"
@@ -1426,168 +1602,19 @@ let current='';
 let typing=0;
 let finalTyping=0;
 
-music.volume=.65;
-keyboard.volume=.30;
-
-/* FONDO ANIMADO DE CORAZONES */
-
-const heartColors=[
-
-'#ff79d8',
-'#ed65ff',
-'#c47aff',
-'#ffb0ec',
-'#b759ff',
-'#f09aff'
-
-];
-
-let heartID=0;
-
-function createFloatingHearts(container,amount){
-
-for(let i=0;i<amount;i++){
-
-const h=document.createElement('div');
-
-h.className='floatingHeart';
-
-const color=
-heartColors[
-Math.floor(Math.random()*heartColors.length)
-];
-
-const size=18+Math.random()*90;
-
-const duration=12+Math.random()*20;
-
-const gradientID='heartGradient'+heartID++;
-
-h.style.setProperty('--x',Math.random()*100+'%');
-
-h.style.setProperty('--size',size+'px');
-
-h.style.setProperty('--duration',duration+'s');
-
-h.style.setProperty('--delay',-Math.random()*duration+'s');
-
-h.style.setProperty('--opacity',.15+Math.random()*.45);
-
-h.style.setProperty('--color',color);
-
-h.style.setProperty('--staticY',Math.random()*100+'%');
-
-h.innerHTML=`
-
-<svg viewBox="0 0 100 100"
-xmlns="http://www.w3.org/2000/svg">
-
-<defs>
-
-<linearGradient
-id="${gradientID}"
-x1="0%"
-y1="0%"
-x2="100%"
-y2="100%">
-
-<stop offset="0%" stop-color="#fff0ff"/>
-
-<stop offset="40%" stop-color="${color}"/>
-
-<stop offset="100%" stop-color="#a327d7"/>
-
-</linearGradient>
-
-</defs>
-
-<path
-
-d="M50 92
-C40 80 4 56 4 30
-C4 4 36 -5 50 20
-C64 -5 96 4 96 30
-C96 56 60 80 50 92 Z"
-
-fill="url(#${gradientID})"
-
-/>
-
-</svg>
-
-`;
-
-container.append(h);
-
-}
-
-}
-
-/* ESTRELLAS Y DESTELLOS */
-
-function createSparkles(container,amount){
-
-for(let i=0;i<amount;i++){
-
-const star=document.createElement('span');
-
-star.className='sparkle';
-
-star.style.left=Math.random()*100+'%';
-
-star.style.top=Math.random()*100+'%';
-
-star.style.animationDelay=-Math.random()*5+'s';
-
-star.style.animationDuration=
-2+Math.random()*4+'s';
-
-container.append(star);
-
-}
-
-}
-
-/* AJUSTE PARA CELULARES */
-
 const mobile=window.innerWidth<650;
 
-createFloatingHearts(
-$('loveBackground'),
-mobile?20:38
-);
-
-createSparkles(
-$('loveBackground'),
-mobile?18:35
-);
-
-createFloatingHearts(
-$('introHearts'),
-mobile?12:22
-);
-
-createSparkles(
-$('introHearts'),
-15
-);
-
-createFloatingHearts(
-$('finalHearts'),
-mobile?16:28
-);
-
-createSparkles(
-$('finalHearts'),
-20
-);
+music.volume=.65;
+keyboard.volume=.30;
 
 /* CONTROL DE AUDIO */
 
 function play(a){
 
 return a.play().catch(e=>
+
 console.warn('No se pudo reproducir',a.src,e)
+
 );
 
 }
@@ -1595,10 +1622,12 @@ console.warn('No se pudo reproducir',a.src,e)
 function resume(){
 
 if(
+
 started &&
 voice.paused &&
 ![...document.querySelectorAll('video')]
 .some(v=>!v.paused&&!v.ended)
+
 ){
 
 play(music);
@@ -1622,6 +1651,7 @@ const reduced=matchMedia(
 if(reduced){
 
 el.textContent=text;
+
 done?.();
 
 return 0;
@@ -1635,6 +1665,7 @@ el.textContent=text.slice(0,++i);
 if(i>=text.length){
 
 clearInterval(t);
+
 done?.();
 
 }
@@ -1650,6 +1681,7 @@ return t;
 $('start').onclick=()=>{
 
 $('start').hidden=true;
+
 $('introText').hidden=false;
 
 play(keyboard);
@@ -1671,6 +1703,7 @@ Ya son tres años de esta aventura juntos.
 ()=>{
 
 keyboard.pause();
+
 $('enter').hidden=false;
 
 }
@@ -1690,12 +1723,12 @@ keyboard.pause();
 play(music);
 
 $('intro').hidden=true;
+
 $('main').hidden=false;
+
 $('clock').hidden=false;
 
 go('time');
-
-hearts(40);
 
 };
 
@@ -1716,8 +1749,10 @@ document.querySelectorAll('main section')
 current=id;
 
 window.scrollTo({
+
 top:0,
 behavior:'instant'
+
 });
 
 resume();
@@ -1751,12 +1786,14 @@ hearts(45);
 /* CONTADOR PERMANENTE */
 
 const labels=[
+
 'AÑOS',
 'MESES',
 'DÍAS',
 'HORAS',
 'MIN',
 'SEG'
+
 ];
 
 $('units').innerHTML=labels.map((l,i)=>
@@ -1959,38 +1996,44 @@ $('modal').close();
 
 });
 
-/* VIDEOS SIN TITULOS NI NUMERACIONES */
+/* VIDEOS CON FRASES PERSONALIZADAS */
 
 const videoInfo=[
 
 [
-'😂',
-'Contigo hasta hacer el ridículo es romántico.'
+'🐟😂',
+
+'Vine a la playa a pescar y terminé siendo el pescadito que Liz atrapó para toda la vida. 😂❤️'
 ],
 
 [
-'🤭',
-'Dos adultos, cero madurez y mucho amor.'
+'🍾💃',
+
+'Ella conquistando mi corazón y yo conquistando la pista de baile con mi botellita en mano. 😏'
 ],
 
 [
-'🤣',
-'Lo nuestro es amor con efectos secundarios.'
+'🐱💕',
+
+'Tanto presumir de hombre serio y terminé haciendo miau por amor. 😂❤️'
 ],
 
 [
-'🐄❤️',
-'Mi persona favorita para hacer tonterías.'
+'👟📞',
+
+'Nuestra comunicación de pareja es tan avanzada que ni siquiera necesitamos celulares. ¡Tecnología de punta! 🤣'
 ],
 
 [
-'😜',
-'Menos vergüenza, más felicidad.'
+'🎢😱',
+
+'Juramos estar juntos en las buenas y en las malas, pero nadie dijo nada de gritar como desesperados. 😂'
 ],
 
 [
-'💕',
-'Que nunca se nos cure esta bonita locura.'
+'😈❤️',
+
+'Diosito, perdona nuestras travesuras, pero tampoco nos quites la creatividad. 😏❤️'
 ]
 
 ];
@@ -2012,7 +2055,9 @@ const v=document.createElement('video');
 v.src=`video ${i}.mp4`;
 
 v.controls=true;
+
 v.preload='none';
+
 v.playsInline=true;
 
 const p=document.createElement('p');
@@ -2049,8 +2094,8 @@ v.onended=resume;
 }
 
 /* NUESTRA HISTORIA */
-/* 22 FOTOGRAFIAS Y 22 FRASES DE AMOR */
-/* SIN TITULOS NI NUMERACIONES VISIBLES */
+/* 22 FOTOGRAFIAS CON 22 FRASES */
+/* SIN TITULOS NI NUMERACIONES */
 
 const historia=[
 
@@ -2219,7 +2264,9 @@ const figure=document.createElement('figure');
 const img=document.createElement('img');
 
 img.src=archivo;
+
 img.loading='lazy';
+
 img.alt='Carlos y Liz';
 
 const caption=document.createElement('figcaption');
@@ -2293,8 +2340,6 @@ $('skipVoice').hidden=true;
 
 resume();
 
-hearts(40);
-
 };
 
 voice.onerror=()=>{
@@ -2308,7 +2353,7 @@ resume();
 
 };
 
-/* LLUVIA ESPECIAL DE CORAZONES MULTICOLOR */
+/* LLUVIA ESPECIAL DE CORAZONES EN LA DESPEDIDA */
 
 function hearts(amount=35){
 
@@ -2322,12 +2367,12 @@ return;
 
 const colors=[
 
-'#ff79d8',
-'#d47bff',
-'#ffda79',
-'#85dfff',
-'#ff4ca9',
-'#ffffff'
+'#ed167d',
+'#dca63b',
+'#9c1645',
+'#ff526d',
+'#f4d38a',
+'#fffdf7'
 
 ];
 
@@ -2337,6 +2382,12 @@ Math.min(amount,40):amount;
 for(let i=0;i<total;i++){
 
 setTimeout(()=>{
+
+if(current!=='final'){
+
+return;
+
+}
 
 const s=document.createElement('span');
 
